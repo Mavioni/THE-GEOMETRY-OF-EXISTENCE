@@ -1,12 +1,12 @@
 name: A prediction tested
-description: Evidence for or against one of the twelve predictions in How This Book Could Be Wrong.
+description: Evidence for or against one of the thirteen predictions in How This Book Could Be Wrong.
 title: "[prediction] "
 labels: ["prediction"]
 body:
   - type: markdown
     attributes:
       value: |
-        The book makes [twelve predictions that could fail](https://github.com/Mavioni/THE-GEOMETRY-OF-EXISTENCE/blob/main/book/6-the-summit/02-how-this-book-could-be-wrong.md#twelve-predictions). Evidence counts whichever way it falls.
+        The book makes [thirteen predictions that could fail](https://github.com/Mavioni/THE-GEOMETRY-OF-EXISTENCE/blob/main/book/6-the-summit/04-how-this-book-could-be-wrong.md#thirteen-predictions). Evidence counts whichever way it falls.
   - type: dropdown
     id: which
     attributes:
@@ -14,16 +14,17 @@ body:
       options:
         - "1. Rank by intimidation holds no more power a decade later"
         - "2. Under fear, support for dominant leaders rises"
-        - "3. Delay and reappraisal reduce aggression more than venting"
+        - "3. Delaying and lowering arousal reduce aggression more than venting"
         - "4. Forgiveness and repeat harm depend on the offender"
         - "5. Restorative conferences satisfy victims more"
         - "6. Loosening materialist values brings small gains in well-being"
         - "7. No single income above which money stops mattering"
         - "8. Better close relationships, better health"
-        - "9. New practices take two to three months to become automatic"
+        - "9. A new practice is not automatic by day thirty; some need many months"
         - "10. Authentic dissenters beat appointed devil's advocates"
         - "11. Nonviolent campaigns at least as effective as violent ones"
-        - "12. The Ninety-Day Trial improves a chosen behaviour"
+        - "12. One practice at a time lasts to day ninety more often than several"
+        - "13. The central prediction: the Trial's primary behaviour passes more often than 1 in 20"
     validations:
       required: true
   - type: dropdown

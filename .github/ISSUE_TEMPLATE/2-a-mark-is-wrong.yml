@@ -1,19 +1,20 @@
 name: A mark is wrong
-description: A claim carries the wrong mark, such as evidence set down as a commitment, or an analogy presented as proof.
+description: A claim carries the wrong mark or the wrong grade, such as evidence set down as a commitment, or a single small study graded A.
 title: "[mark] "
 labels: ["mark"]
 body:
   - type: markdown
     attributes:
       value: |
-        Every claim in this book is one of three kinds, and the book tells you which:
-        **◆ Commitment**, a stance chosen and defended by argument; **● Evidence**, a claim about how the world works, open to being proved wrong; **◇ Analogy**, a picture to think with, which shows a pattern and never proves one.
+        Every claim in this book is one of four kinds, and the book tells you which:
+        **◆ Commitment**, a stance chosen and defended by argument; **● Evidence**, a claim about how the world works, open to being proved wrong, graded **A** (robust), **B** (solid but moderate or conditional) or **C** (preliminary, small or contested); **◇ Analogy**, a picture to think with, which shows a pattern and never proves one; **○ Failed**, a claim that did not survive testing. A mathematical proof is marked **∎**.
+        This form is also for a grade that is too high or too low.
   - type: input
     id: where
     attributes:
       label: Where
       description: Chapter or section, and page number if you have the PDF.
-      placeholder: "Chapter 8, The Open Door, p. 70"
+      placeholder: "Chapter 8, The Open Door, The Mechanism, p. 69"
     validations:
       required: true
   - type: textarea
@@ -28,8 +29,12 @@ body:
       label: The mark it should carry
       options:
         - ◆ Commitment
-        - ● Evidence
+        - ● Evidence, grade A
+        - ● Evidence, grade B
+        - ● Evidence, grade C
         - ◇ Analogy
+        - ○ Failed
+        - ∎ Proved
     validations:
       required: true
   - type: textarea

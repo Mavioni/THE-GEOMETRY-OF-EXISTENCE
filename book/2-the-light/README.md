@@ -1,4 +1,4 @@
-<p align="center"><img src="../../art/paintings/2-the-light.jpg" alt="BOOK TWO The Light Consciousness" width="300"></p>
+<p align="center"><img src="../../art/paintings/2-the-light.jpg" alt="Book Two: The Light" width="300"></p>
 
 <sub>BOOK TWO</sub>
 

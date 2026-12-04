@@ -2,25 +2,25 @@
 
 # The Respect Ledger
 
-Three columns, kept weekly and honestly. **Given:** the dignity you extended freely. **Earned:** the trust you built by keeping your word. **Spent:** the standing you lost through your own lapses. Count care as conduct. Remember the starting balance.
+*Once a week, ten minutes, four columns.* It records your own conduct, never your worth, and is never kept inside your closest bonds. The full page, with its stop rule, is [here](../book/7-at-the-back/03-the-respect-ledger.md).
 
-<sub>From [The Respect Ledger](../book/7-at-the-back/03-the-respect-ledger.md) and [The Floor and the Ceiling](../book/0-opening/05-the-floor-and-the-ceiling.md).</sub>
+| Week of | Given · dignity I extended freely | Kept · promises I kept | Repaired · lapses I owned and mended | Next · one step for the coming week |
+|---|---|---|---|---|
+| | | | | |
+| | | | | |
+| | | | | |
+| | | | | |
+| | | | | |
+| | | | | |
+| | | | | |
+| | | | | |
+| | | | | |
+| | | | | |
+| | | | | |
+| | | | | |
+| | | | | |
 
-| Week of | Given | Earned | Spent |
-|---|---|---|---|
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
+**The stop rule.** If keeping the Ledger leaves you more ashamed than clear for two weeks running, stop it for a month.
 
 ---
 

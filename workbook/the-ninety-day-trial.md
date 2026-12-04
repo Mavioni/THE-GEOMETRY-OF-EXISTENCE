@@ -2,52 +2,44 @@
 
 # The Ninety-Day Trial
 
-The book's own test of itself, to run on your own life. The full instructions are in [The Ninety-Day Trial](../book/7-at-the-back/01-the-ninety-day-trial.md) <sub>(pp. 205–206)</sub>. This sheet is for keeping score.
+The book's own test of itself: one Practice, three behaviours and a rule written down before you start. The full instructions are in [The Ninety-Day Trial](../book/7-at-the-back/01-the-ninety-day-trial.md) <sub>(pp. 216–218)</sub>; this sheet is for keeping score.
 
-## My sealed prediction · Day 0
+## Day 0: the card
 
-*What I expect to change, and by how much:*
+*Write this before you begin the Practice, then seal it or give it to a friend.*
 
-> &nbsp;
+| | |
+|---|---|
+| The one Practice (chapter) | |
+| **Primary** behaviour: the one the Practice should change | |
+| **Control 1**: something you care about that the Practice does not target | |
+| **Control 2** | |
+| How much I expect the primary to change | |
+| How sure I am, from 0 to 100 | |
+| My rater (someone who sees me often) | |
 
-## Three behaviours I am counting
+## Weekly totals
 
-| | Behaviour | Baseline (days −14 to 0) | Day 30 | Day 37 | Day 90 |
-|---|---|---|---|---|---|
-| 1 | | | | | |
-| 2 | | | | | |
-| 3 | | | | | |
+*Weeks −2 to 0 are the baseline: count, do not change. Add up each behaviour's week every Sunday.*
 
-## Ninety days, marked
+| Week | −2 | −1 | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Primary |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Control 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Control 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Rater (primary) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 
-Mark each day kept. Days 31 to 37 are the pause: stop the practices, keep measuring.
+## Day 90: the rule
 
-| ☐ 1 | ☐ 2 | ☐ 3 | ☐ 4 | ☐ 5 | ☐ 6 | ☐ 7 | ☐ 8 | ☐ 9 | ☐ 10 |
-|---|---|---|---|---|---|---|---|---|---|
-| ☐ 11 | ☐ 12 | ☐ 13 | ☐ 14 | ☐ 15 | ☐ 16 | ☐ 17 | ☐ 18 | ☐ 19 | ☐ 20 |
-| ☐ 21 | ☐ 22 | ☐ 23 | ☐ 24 | ☐ 25 | ☐ 26 | ☐ 27 | ☐ 28 | ☐ 29 | ☐ 30 |
-| *31 · pause* | *32 · pause* | *33 · pause* | *34 · pause* | *35 · pause* | *36 · pause* | *37 · pause* | ☐ 38 | ☐ 39 | ☐ 40 |
-| ☐ 41 | ☐ 42 | ☐ 43 | ☐ 44 | ☐ 45 | ☐ 46 | ☐ 47 | ☐ 48 | ☐ 49 | ☐ 50 |
-| ☐ 51 | ☐ 52 | ☐ 53 | ☐ 54 | ☐ 55 | ☐ 56 | ☐ 57 | ☐ 58 | ☐ 59 | ☐ 60 |
-| ☐ 61 | ☐ 62 | ☐ 63 | ☐ 64 | ☐ 65 | ☐ 66 | ☐ 67 | ☐ 68 | ☐ 69 | ☐ 70 |
-| ☐ 71 | ☐ 72 | ☐ 73 | ☐ 74 | ☐ 75 | ☐ 76 | ☐ 77 | ☐ 78 | ☐ 79 | ☐ 80 |
-| ☐ 81 | ☐ 82 | ☐ 83 | ☐ 84 | ☐ 85 | ☐ 86 | ☐ 87 | ☐ 88 | ☐ 89 | ☐ 90 |
+> **The Practice passes if each of your last three weekly totals of the primary behaviour (weeks 11 to 13) is better than every one of your three baseline weeks.**
 
-## Weekly rating from someone who sees you often
+| | Weeks 11, 12 and 13 each better than every baseline week? |
+|---|---|
+| Primary | ☐ yes &nbsp; ☐ no |
+| Control 1 | ☐ yes &nbsp; ☐ no |
+| Control 2 | ☐ yes &nbsp; ☐ no |
 
-*From 0 to 10: how calm, kind and reliable was I this week?*
-
-| Week | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Rating |  |  |  |  |  |  |  |  |  |  |  |  |  |
-
-## The verdict · Day 90
-
-*Compared with my own starting trend, not just my starting point:*
-
-- What worked:
-- What did not:
-- What I will keep:
+*Primary passes and the controls do not:* the change followed the Practice. *All three pass:* something changed, probably not the Practice. *Primary does not pass:* change one thing, or choose another Practice. (The full reading is in [the Trial](../book/7-at-the-back/01-the-ninety-day-trial.md).)
 
 ---
 

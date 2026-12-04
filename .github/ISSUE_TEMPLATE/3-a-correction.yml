@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        *"Each edition of this book will publish what changed and why. A claim that fails is removed, and the removal is recorded, never silently erased."* (The errata promise, p. 201)
+        *"If you find an error, report it, with the source; the next edition will name what it fixed."* (The errata promise, p. 212) Errors already found are listed in edition/corrections.md.
   - type: input
     id: where
     attributes:

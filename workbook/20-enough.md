@@ -2,40 +2,56 @@
 
 # 20 · Enough
 
-*Money, Desire and Enough* &nbsp;·&nbsp; [Read the chapter](../book/4-the-work/20-enough.md) <sub>(pp. 138–143)</sub>
+*Money, Desire and Enough* &nbsp;·&nbsp; [Read the chapter](../book/4-the-work/20-enough.md) <sub>(pp. 143–148)</sub>
 
-> **PEACE** · *How much is enough, and do I already have it?*
+> **THE LAW** · *Enough is a relationship with money, not an amount; your worth was never in the purse.*
 
 ## The Practice
 
-**Daily.** Each day, notice one thing you already have that you once wished for.
+*One practice at a time: choose one, keep it until it runs without effort, then add the next.* (How to Carry This Book)
 
-| Mon | Tue | Wed | Thu | Fri | Sat | Sun |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+**Daily.** If I spend money, then that evening I write the amount and one word for what it was for in a small notebook.
 
-**Weekly.** Each week, review your money honestly: what came in, what went out, and whether it went where your values say it should.
+**Dose.** Two minutes a day, every day, for eight weeks.
 
-> This week: 
->
-> &nbsp;
+**Grade.** ● A that monitoring progress toward a goal helps people reach it [Harkin et al. 2016]; ● C that a values review of spending raises well-being.
+
+**How you will know.** Each week, count the share of entries you marked as serving something you value, and rate your money worry from 0 to 10. After eight weeks, compare with week one.
+
+Tick each day you did it:
+
+| | Mon | Tue | Wed | Thu | Fri | Sat | Sun |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| Week 1 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+| Week 2 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+| Week 3 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+| Week 4 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+
+**Weekly.** Read the week's lines and mark each one: did it serve something I value (a person, health, time, learning, giving)? Choose one change for next week, and only one.
+
+| Week | My answer |
+|---|---|
+| 1 | |
+| 2 | |
+| 3 | |
+| 4 | |
 
 ## The Ledger
 
-Four questions, one for each word of the creed.
+Four questions, one for each word of the creed, each ending in a next step.
 
-| | Question | My answer |
+| | Question and next step | My answer |
 |---|---|---|
-| **Peace** | Did desire drive me today, or did I drive it? | |
-| **Love** | Did I give something without needing anything back? | |
-| **Unity** | Did I deal honestly with money that touched others? | |
-| **Respect** | Did I trade any integrity for any advantage? | |
+| **Peace** | Did desire drive me today, or did I drive it? Wait a day before one want. | |
+| **Love** | Did I give something without needing anything back? Give one thing this week: an hour, a meal, a skill. | |
+| **Unity** | Did I deal honestly with money that touched others? Tell one person where things stand. | |
+| **Respect** | Did I trade any integrity for any advantage? If so, undo it while it is small. | |
 
 ## Where it stops working
 
-*The Reversal, the place where the teaching stops working:*
+*The Reversal: where the teaching stops working, and when to seek help this book cannot give.*
 
-> “Enough” is easy to preach from comfort. For someone who cannot pay the rent, struggling for more money is not greed; it is survival, and no philosophy should shame it. Contentment is a virtue for the satisfied, not a sermon for the poor. Earn what you need with dignity; then learn where enough lies.
+> “Enough” is easy to preach from comfort. For someone who cannot pay the rent, struggling for more money is not greed; it is survival, and no philosophy should shame it. Contentment is a virtue for the satisfied, not a sermon for the poor. Earn what you need with dignity; then learn where enough lies. If debts are more than you can manage, get free, regulated advice early: in the United States, a nonprofit credit counselling agency; in the United Kingdom, a free service such as StepChange or Citizens Advice. If you cannot stop spending or gambling, that is a treatable problem; in the United States, the National Problem Gambling Helpline is 1-800-GAMBLER. Money trouble can feel like a trap with no door. If you are thinking about ending your life, or are in danger now, contact emergency services or a crisis line today; in the United States, call or text 988.
 
 ## To carry
 
@@ -44,11 +60,11 @@ Four questions, one for each word of the creed.
 *The bowl that is filled to the brim, my child,*<br>
 *Will spill on the road to the door;*<br>
 *And the one who must carry the most of all*<br>
-*Is the one who is begging for more.*<br>
+*Is the one who is reaching for more.*<br>
 *So fill it to where you can walk with it straight,*<br>
 *And give from the top as you go;*<br>
 *For the rich are the ones who have learned what is “enough,”*<br>
-*And the poor are the ones who don’t know.*
+*Whatever their purses show.*
 
 ---
 

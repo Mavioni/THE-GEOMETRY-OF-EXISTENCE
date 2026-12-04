@@ -1,35 +1,63 @@
 # The Ninety-Day Trial
 
-This is how you put the book to the test. It is built like a small experiment, because your own life is the only laboratory that finally counts. Run it honestly and the result will be yours, whichever way it falls.
+This is how you put the book to the test. It is a small experiment with one practice, three behaviours and a rule written down before you start, because your own life is the laboratory that finally counts, and a laboratory needs a control.
 
-|  |  |
+The first edition’s Trial started six practices at once and judged success by whether anything improved. Something nearly always does: you start a self-help book in a bad season, and bad seasons tend to mend; simply watching a habit changes it [Harkin et al. 2016] *(● A)*; and you hope it will work. This Trial is built so that those forces cannot pass for the practice.
+
+## The design
+
+| **WHEN** | **WHAT YOU DO** |
 |---|---|
-| DAYS −14 TO 0 | Take a baseline before you change anything. Each day, rate your well-being from 0 to 10, log every conflict and how it went, and count three behaviours you chose, such as promises kept, angry replies sent, or minutes at home base. |
-| DAY 0 | Write your prediction: what you expect to change, and by how much. Seal it in an envelope, or give it to a friend to keep. |
-| DAYS 1–30 | Practise: the morning question, the pause before anger, the floor for one difficult person each day, three small promises, one minute at home base three times a day, the nightly review. |
-| DAYS 31–37 | Pause the daily practices, but keep measuring. If things slip, that is evidence the practices were doing something. |
-| DAYS 38–90 | Practise again, and add the weekly Ledger and one act of repair. |
-| E VERY WEEK | Ask one person who sees you often to rate, from 0 to 10, how calm, kind and reliable you were. An outside eye corrects the hopeful eye. |
-| DAY 90 | Open the envelope. Compare yourself with your own starting trend, not just your starting point, because hard seasons often mend on their own. Write down what worked, what did not, and what you will keep. |
+| **BEFORE DAY −20** | Choose **one Practice** from the book. Choose **three behaviours** you can count each day, each one a thing that happens or does not: *angry replies sent*, *promises kept*, *minutes of single-task work*, *times I reached first after a conflict*. One of them is the behaviour your Practice is meant to change: your **primary**. The other two are your **controls**: things you care about that the Practice does not target. |
+| **DAYS −20 TO 0** | **Baseline: watch, do not change.** Count all three behaviours every day. Do not start the Practice. Ask one person who sees you often to be your **rater**: each week they score how often they saw each of the three behaviours, from 0 (never) to 10 (all the time). Give them all three. Do not tell them which one is the primary. |
+| **DAY 0** | **Write the rule and the prediction.** On one card: your primary behaviour, how much you expect it to change, and how sure you are, from 0 to 100. Then the rule below, copied by hand. Seal it, or give it to a friend. |
+| **DAYS 1–90** | **Practise.** Begin the one Practice, exactly as written in its chapter. Keep counting all three behaviours every day. Your rater keeps scoring every week. Start nothing else from this book until day 90. |
+| **EVERY SUNDAY** | Add up each behaviour’s week, and mark the three weekly totals on the chart at the end of this page. |
+| **DAY 90** | **Open the card and apply the rule.** |
 
-## Ninety Days, Marked
+## The rule
 
-Mark each day kept. The shaded week is the pause.
+> **The Practice passes if each of your last three weekly totals of the primary behaviour (weeks 11 to 13) is better than every one of your three baseline weeks.**
 
-|  |  |  |  |  |  |  |  |  |  |
-|---|---|---|---|---|---|---|---|---|---|
-| 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
-| 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 |
-| 21 | 22 | 23 | 24 | 25 | 26 | 27 | 28 | 29 | 30 |
-| 31 | 32 | 33 | 34 | 35 | 36 | 37 | 38 | 39 | 40 |
-| 41 | 42 | 43 | 44 | 45 | 46 | 47 | 48 | 49 | 50 |
-| 51 | 52 | 53 | 54 | 55 | 56 | 57 | 58 | 59 | 60 |
-| 61 | 62 | 63 | 64 | 65 | 66 | 67 | 68 | 69 | 70 |
-| 71 | 72 | 73 | 74 | 75 | 76 | 77 | 78 | 79 | 80 |
-| 81 | 82 | 83 | 84 | 85 | 86 | 87 | 88 | 89 | 90 |
+If nothing real were happening, this would come true by chance about one time in twenty. *(● A: computed by listing every possible order of six weeks.)* Then read the controls:
 
-**MY SEALED PREDICTION, DAY 0 THE VERDICT, DAY 90**
+- **Primary passes, controls do not.** The best result an experiment of one can give. The change followed the Practice, not the watching, the season or your hopes. Keep the Practice, and choose the next one.
+- **Primary and controls all pass.** Something changed, but probably not because of the Practice: the counting itself, a better season, or expectation. Good news for your life; no evidence for this chapter.
+- **Primary does not pass.** Write down why you think it failed: wrong Practice, wrong cue, or it does not work for you. Drop it or change one thing, and run the Trial again. Change takes longer for some people than others; for a few it takes many months [Lally et al. 2010]. *(● B)*
+
+Your rater’s scores are your second witness. If you passed and your rater saw no change, believe the rater a little more than yourself.
+
+## Why it is built this way
+
+- **One Practice** so that you know what did the work.
+- **A three-week baseline** because two weeks of a noisy number cannot show a trend.
+- **Control behaviours** because watching yourself, hoping and the passing of a hard season can all improve everything at once. Only the Practice should move the primary alone.
+- **A rule written before you start** because after the fact, any result can be made to look like success.
+- **No pause week.** The first edition stopped the practices for a week to see whether things slipped. But a skill you have begun to learn does not switch off on command, and a slip you expect is a slip you may cause.
+
+## Safety
+
+If you live with someone who frightens you, do not keep a written log of conflicts where they can find it, and do not ask them to be your rater. If at any point the Trial leaves you feeling worse about yourself rather than clearer, stop it. The Trial tests a practice. It is never a test of your worth.
+
+## Report what you find
+
+Whatever the result, the book wants to know, including Trials you started and stopped. A book that hears only from its successes learns nothing. Report privately, without details of anyone else’s life.
+
+## The chart
+
+Mark each week’s total for each behaviour. Draw a line under week 0.
+
+| **WEEK** | **−2** | **−1** | **0** | **1** | **2** | **3** | **4** | **5** | **6** | **7** | **8** | **9** | **10** | **11** | **12** | **13** |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **Primary** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| **Control 1** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| **Control 2** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| **Rater (primary)** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+
+**MY SEALED PREDICTION, DAY 0**
+
+**THE VERDICT, DAY 90**
 
 ---
 
-<p align="center">[← The Law of the Sophont](../6-the-summit/04-the-law-of-the-sophont.md) &nbsp;·&nbsp; [Contents](../README.md) &nbsp;·&nbsp; [The Monthly Reading Cycle →](02-the-monthly-reading-cycle.md)</p>
+<p align="center">[← The Law of the Sophont](../6-the-summit/06-the-law-of-the-sophont.md) &nbsp;·&nbsp; [Contents](../README.md) &nbsp;·&nbsp; [The Monthly Reading Cycle →](02-the-monthly-reading-cycle.md)</p>

@@ -2,40 +2,56 @@
 
 # 15 · The Living Word
 
-*Speech, Language and Energy* &nbsp;·&nbsp; [Read the chapter](../book/3-the-bond/15-the-living-word.md) <sub>(pp. 109–113)</sub>
+*Speech, Language and Energy* &nbsp;·&nbsp; [Read the chapter](../book/3-the-bond/15-the-living-word.md) <sub>(pp. 112–117)</sub>
 
-> **LOVE** · *Did my words today build, or did they spend?*
+> **THE LAW** · *Listen until the other feels heard; then say the true thing, kindly, at the right time.*
 
 ## The Practice
 
-**Daily.** Before one important conversation each day, decide the one true thing you want to say, and say it plainly.
+*One practice at a time: choose one, keep it until it runs without effort, then add the next.* (How to Carry This Book)
 
-| Mon | Tue | Wed | Thu | Fri | Sat | Sun |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+**Daily.** If someone tells me something that matters to them, then before I answer I say back in one sentence what I heard and ask, Did I get that right? Only then do I reply.
 
-**Weekly.** Each week, hold one conversation in which you only listen and ask, then reflect back what you heard.
+**Dose.** Once a day, in one conversation, for four weeks before you judge it.
 
-> This week: 
->
-> &nbsp;
+**Grade.** ● B that reflective listening, the core of motivational interviewing, helps people change, with small effects; ● C that being listened to well makes speakers less defensive; ● C for this exact daily habit.
+
+**How you will know.** Each evening make one mark: a tick if they said yes, that's it on the first try, a cross if they corrected you. A correction is the practice working. After four weeks, compare the ticks in week four with week one.
+
+Tick each day you did it:
+
+| | Mon | Tue | Wed | Thu | Fri | Sat | Sun |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| Week 1 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+| Week 2 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+| Week 3 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+| Week 4 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+
+**Weekly.** Hold one conversation in which you only listen and ask: no advice, no story of your own. At the end, say back what you heard.
+
+| Week | My answer |
+|---|---|
+| 1 | |
+| 2 | |
+| 3 | |
+| 4 | |
 
 ## The Ledger
 
-Four questions, one for each word of the creed.
+Four questions, one for each word of the creed, each ending in a next step.
 
-| | Question | My answer |
+| | Question and next step | My answer |
 |---|---|---|
-| **Peace** | Did I name a feeling instead of acting it out? | |
-| **Love** | Did my words build someone up? | |
-| **Unity** | Did I listen as if I might be changed? | |
-| **Respect** | Did I keep every promise I made with words? | |
+| **Peace** | Did I name a feeling instead of acting it out? Tomorrow, name one in a word before you speak (chapter 7). | |
+| **Love** | Did my words build someone up? Tell one person one specific, true thing you value in them. | |
+| **Unity** | Did I listen as if I might be changed? Say back once before your next reply. | |
+| **Respect** | Did I keep the promises I made with words? Make one fewer promise, and keep the rest. | |
 
 ## Where it stops working
 
-*The Reversal, the place where the teaching stops working:*
+*The Reversal: where the teaching stops working, and when to seek help this book cannot give.*
 
-> Popular claims about language are full of myths. The famous claim that only seven percent of meaning lies in words misreads two small 1967 studies of single words and photographs expressing liking or dislike; their author says the figures do not apply unless a speaker is talking about feelings or attitudes. And words are not spells: saying a thing does not make it so in the world, only in minds. Speak with energy, but never confuse persuasion with truth.
+> Listening is not agreeing, and saying back is not surrendering your view. If someone's words to you are a steady diet of contempt, threats or control, that is abuse, not a communication problem, and better listening will not cure it. Get distance, and talk to someone you trust or to a domestic-abuse service (in the United States, the National Domestic Violence Hotline, 1-800-799-7233). If fear of speaking keeps you from work, school or friends, social anxiety is common and treatable; see a doctor or a therapist. And words are not spells: saying a thing does not make it so in the world, only in minds. Speak with force, but never confuse persuasion with truth.
 
 ## To carry
 

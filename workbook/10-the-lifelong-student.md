@@ -2,40 +2,56 @@
 
 # 10 · The Lifelong Student
 
-*Learning and School* &nbsp;·&nbsp; [Read the chapter](../book/2-the-light/10-the-lifelong-student.md) <sub>(pp. 80–84)</sub>
+*Learning and School* &nbsp;·&nbsp; [Read the chapter](../book/2-the-light/10-the-lifelong-student.md) <sub>(pp. 80–85)</sub>
 
-> **UNITY** · *Who is my teacher today, and will I let them teach me?*
+> **THE LAW** · *Know what you do not know, learn from everyone, and keep what you learn by calling it back.*
 
 ## The Practice
 
-**Daily.** Each day, learn one thing from someone you would not normally learn from.
+*One practice at a time: choose one, keep it until it runs without effort, then add the next.* (How to Carry This Book)
 
-| Mon | Tue | Wed | Thu | Fri | Sat | Sun |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+**Daily.** If I finish a lesson, a lecture, a chapter or a video I meant to learn from, then I close it and, before I look again, write or say from memory its three main points in two minutes; then I reopen it and mark what I missed.
 
-**Weekly.** Each week, teach one thing you know to someone who needs it.
+**Dose.** Two minutes after each session. Recall the same points again a day later and a week later.
 
-> This week: 
->
-> &nbsp;
+**Grade.** ● A for retrieval practice and spacing; ● C for this exact routine.
+
+**How you will know.** At the end of each week, write from memory what you learned on Monday, then check it. Count the points you got right. Compare with a week in which you only reread.
+
+Tick each day you did it:
+
+| | Mon | Tue | Wed | Thu | Fri | Sat | Sun |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| Week 1 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+| Week 2 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+| Week 3 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+| Week 4 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+
+**Weekly.** Teach one thing you learned this week to someone who needs it, without notes.
+
+| Week | My answer |
+|---|---|
+| 1 | |
+| 2 | |
+| 3 | |
+| 4 | |
 
 ## The Ledger
 
-Four questions, one for each word of the creed.
+Four questions, one for each word of the creed, each ending in a next step.
 
-| | Question | My answer |
+| | Question and next step | My answer |
 |---|---|---|
-| **Peace** | Did I admit what I did not know, without shame? | |
-| **Love** | Did I help someone learn? | |
-| **Unity** | Did I let someone unexpected be my teacher? | |
-| **Respect** | Did I keep my commitment to my own education today? | |
+| **Peace** | Did I admit what I did not know, without shame? Ask one honest question tomorrow. | |
+| **Love** | Did I help someone learn? Explain one thing patiently. | |
+| **Unity** | Did I let someone unexpected be my teacher? Write down what they taught me. | |
+| **Respect** | Did I keep my promise to my own learning? Call back one thing before I sleep. | |
 
 ## Where it stops working
 
-*The Reversal, the place where the teaching stops working:*
+*The Reversal: where the teaching stops working, and when to seek help this book cannot give.*
 
-> Endless study can become a way of hiding from life. There comes a point where you know enough to act, and more reading is only fear dressed as diligence. Learn, then do; the doing will teach you what no book can.
+> Endless study can become a way of hiding from life. There comes a point where you know enough to act, and more reading is only fear dressed as diligence. Learn, then do; the doing will teach you what no book can. And if learning stays a struggle that effort does not move, reading that will not come or attention that will not hold, ask for an assessment. Dyslexia and attention difficulties are real, can be identified, and have good help. They say nothing about your worth.
 
 ## To carry
 

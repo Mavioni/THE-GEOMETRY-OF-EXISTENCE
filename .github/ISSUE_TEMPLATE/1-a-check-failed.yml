@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        *"Every figure here is computed, not sketched."* (The Summit, p. 184) If a check fails, the book or this repository has an error. Thank you for finding it.
+        *"Every figure here was recomputed for this edition, and every number is correct."* (The Geometry of Form, p. 196) If a check fails, the book or this repository has an error. Thank you for finding it.
   - type: input
     id: check
     attributes:

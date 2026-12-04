@@ -1,18 +1,19 @@
 cff-version: 1.2.0
 message: "If you cite this book, please cite it as below."
 type: book
-title: "The Geometry of Everything: Earn Your Reality · A Manual for Life"
+title: "The Geometry of Everything: Existence Needs No Permission · Earn Your Reality. A Manual for Life"
 abstract: >-
-  Two hundred and forty teachings in twenty-six chapters, five Books and a
-  Summit: the Ground of existence, the Light of consciousness, the Bond of
-  relation, the Work by which you earn, and the Becoming by which you change,
-  with the mathematics beneath them and an account of how the book could be
-  wrong. Every claim is marked as a commitment, evidence or an analogy.
+  A manual for life in twenty-six chapters, five Books and a Summit. Each
+  chapter opens with one Law and moves in ten steps, from the Teaching and
+  the Mechanism to the Practice, written as an if-then plan with a dose, a
+  grade and a test. Every claim is marked as a commitment, graded evidence,
+  an analogy or a failed claim; every citation is listed among 268 sources.
+  The Evolved Edition was rebuilt from an audit of the first.
 authors:
   - given-names: Massimo Vincent
     family-names: Panella
-version: "Edition of November 2026"
-date-released: "2026-11-18"
+version: "The Evolved Edition"
+date-released: "2026-12-04"
 url: "https://mavioni.github.io/THE-GEOMETRY-OF-EXISTENCE/"
 repository-code: "https://github.com/Mavioni/THE-GEOMETRY-OF-EXISTENCE"
 license: CC-BY-SA-4.0
@@ -22,5 +23,7 @@ keywords:
   - practical wisdom
   - self-help
   - dignity and respect
+  - psychology
+  - evidence-based practice
   - balanced ternary
   - game theory

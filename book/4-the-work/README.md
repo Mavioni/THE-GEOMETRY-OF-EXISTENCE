@@ -1,10 +1,10 @@
-<p align="center"><img src="../../art/paintings/4-the-work.jpg" alt="BOOK FOUR The Work Earning" width="300"></p>
+<p align="center"><img src="../../art/paintings/4-the-work.jpg" alt="Book Four: The Work" width="300"></p>
 
 <sub>BOOK FOUR</sub>
 
 # The Work
 
-*Existence is given. Consciousness and connection are offered. Everything else is earned. This Book concerns the work by which a life is built: craft and mastery, money and desire, endurance through suffering, and the right use of power. It is where the creed meets Monday morning.*
+*Existence is given. Consciousness and connection are offered. Much else was handed to you unearned, good and bad, and the work is what you do with it. This Book concerns the work by which a life is built: craft and mastery, money and desire, endurance through suffering, and the right use of power. It is where the creed meets Monday morning.*
 
 19. [The Blade That Stays Sharp](19-the-blade-that-stays-sharp.md)
 20. [Enough](20-enough.md)

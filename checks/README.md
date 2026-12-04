@@ -1,48 +1,47 @@
 # The Checks
 
-*“Every figure here is computed, not sketched.”* (The Summit, p. 184)
+*"Every figure here was recomputed for this edition, and every number is correct."* (The Geometry of Form, p. 196)
 
-The book's Summit rests on a small amount of real mathematics: balanced ternary, the arithmetic of “both must pass”, the game theory of repeated meetings, the Kamea of the Sun, rose curves, and the 240 roots of E8. This folder holds one program, [`verify_all.py`](verify_all.py), that computes all of it again from the definitions the book prints, and compares the results with the printed numbers.
+This folder holds one program, [`verify_all.py`](verify_all.py). It does two things:
 
-It also checks what the book says about itself: that there are 240 teachings numbered straight through 26 chapters, that every chapter moves through the same nine steps in the same order, that each step carries the mark the book says it does, and that the reading cycle, the Index of Situations and the Ninety-Day Trial add up.
+1. **It recomputes the mathematics** of the Summit from the definitions the book prints: balanced ternary, the arithmetic of "both must pass", the repeated prisoner's dilemma, the Kamea of the Sun, rose curves, and the 240 roots of E8.
+2. **It checks what the book says about itself**, reading the chapter pages in [`book/`](../book/README.md): a Law and at most six Teachings in every chapter, the ten steps in order with the marks they carry, a grade on every finding, a named source for every Tale, every citation listed in the Sources, and the rules of the Ninety-Day Trial.
 
 ## Run it yourself
 
 You need [Python 3](https://www.python.org/downloads/) and nothing else: the program uses only Python's standard library.
 
 ```sh
-python3 checks/verify_all.py        # run every check
-python3 checks/verify_all.py -v     # also show the computed values
-python3 checks/verify_all.py -k e8  # run only the checks whose name contains "e8"
+python3 checks/verify_all.py         # run every check
+python3 checks/verify_all.py -v      # also show the computed values
+python3 checks/verify_all.py -k e8   # run only the checks whose name contains "e8"
 ```
 
 The same checks run automatically on GitHub every time the repository changes; the badge on the front page shows the latest result. The [website](https://mavioni.github.io/THE-GEOMETRY-OF-EXISTENCE/checks/) shows the output of the last run.
+
+## What the results mean
+
+| Result | Meaning |
+|---|---|
+| **pass** | The book's claim holds. |
+| **open** | The check found an error in the edition that is already listed in [Corrections for the Next Edition](../edition/corrections.md). It stays open until a corrected edition fixes it. |
+| **FAIL** | A new error, in the book or in this repository. Please report it (below). |
+| **not run** | There is nothing to recompute: the statement is a measurement reported by its authors. Never counted as passed. |
 
 ## What is checked
 
 | The book says | Where | Checked how |
 |---|---|---|
-| 37 = 1101, 111 = 11010, −5 = T11 in balanced ternary, and every whole number has exactly one such spelling | II. The Trit, p. 185 | converts each number both ways; enumerates all 59,049 ten-digit spellings |
-| base 3 is the most economical whole-number base, a little over five percent cheaper than base 2 | II, p. 186 | computes b / ln b and its minimum |
-| with honesty 0.9 and kindness 0.2, the three ANDs give 0.20, 0.18 and 0.10, the average 0.55, and no AND exceeds its weakest input | III, p. 186; The Kept Middle, p. 18 | exact fractions, and a full 0.01 grid |
-| tit-for-tat holds off the steady defector when w ≥ 1/2 and the alternator when w ≥ 2/3 | V, p. 188 | simulates the repeated game and checks the thresholds exactly |
-| the logarithm turns multiplication into addition and loses nothing | VI, p. 189 | |
-| the Kamea of the Sun: rows, columns and diagonals of 111, a total of 666, and the symmetry of its 18 complementary pairs | VII, pp. 189–190 | reads the square from the Markdown book and checks every line and pair |
-| of the 66 pairs of the twelve odd stems, 58 share no factor and 8 share one | VIII, p. 191 | enumerates the pairs; rotates the compound curves and finds each keeps exactly the symmetry its stems share |
-| the 240 roots of E8 fall into eight rings of thirty in the Coxeter plane, one ring at 0.618 of the outermost | IX, pp. 191–192 | builds the roots and the Coxeter element, projects, and measures the rings |
-| 240 teachings in 26 chapters, nine movements each, with their marks | How to Carry This Book, pp. 9–10 | reads every chapter of the Markdown book |
-
-One statement is reported as **not run**, never as passed: the habit-formation figures, which are measurements reported by their authors, with nothing to recompute. The claim that no six-by-six magic square can set every pair across its centre is proved in the program by a parity argument.
-
-## The audit of December 2026
-
-An [audit of the edition](../edition/audit-2026-12-02.md) (December 2026) found every number at the Summit correct, and five framings misleading. Its mathematical findings are checks here too, and they pass when the audit's finding holds (`python3 checks/verify_all.py -k audit`):
-
-- ternary is cheaper than binary for only 362 of the numbers 1 to 999;
-- *"no strategy can invade"* overstates: a cooperator who never retaliates drifts in at no cost, and once such cooperators pass a quarter of the group (at w = 2/3), always-defect out-earns tit-for-tat;
-- the rose compounds keep the symmetry their stems share and never gain more, so the *"Law of the Third"* is not shown;
-- the nine steps are a common form, not an isomorphism: chapters hold 9 to 15 teachings;
-- teachings 162 and 195, and 179 and 201, nearly repeat each other.
+| 37 = 1101, 111 = 11010, −5 = T11 in balanced ternary, and every whole number has exactly one such spelling | II. The Trit, p. 196 | converts each number both ways; enumerates all 59,049 ten-digit spellings |
+| base 3 is the most economical whole-number base for large numbers, a little over five percent cheaper than base 2 | II, p. 197 | computes b / ln b; and finds ternary cheaper for only 362 of the numbers 1 to 999, which is why "for large numbers" matters |
+| with honesty 0.9 and kindness 0.2, the three ANDs give 0.20, 0.18 and 0.10, the average 0.55, and no AND exceeds its weakest input | III, p. 197; The Kept Middle | exact fractions, and a full 0.01 grid |
+| tit-for-tat holds off the steady defector when w ≥ 1/2 and the alternator when w ≥ 2/3; always-cooperate drifts in; past a quarter of the community (at w = 2/3) always-defect out-earns tit-for-tat | V, p. 198 | simulates the repeated game and checks each threshold exactly |
+| the Kamea of the Sun: every line 111, the whole 666, its 18 pairs set symmetrically, and no six-by-six square can set every pair across its centre | VII, pp. 199–200 | reads the square from the book; the last statement is proved by a parity argument written out in the program |
+| a rose compound keeps the order its stems share and never gains more; 58 of 66 pairs share no factor | VIII, p. 200 | tests the rotations of all 66 compounds |
+| the 240 roots of E8 fall into eight rings of thirty in the Coxeter plane, one at 0.618 of the outermost | IX, p. 201 | builds the roots and the Coxeter element, projects, and measures the rings |
+| 26 Laws, at most six Teachings each, ten steps, four marks, every finding graded | How to Carry This Book, pp. 8–9 | reads every chapter |
+| every citation [Author Year] is among the 268 Sources, each with a grade and a link | Sources, pp. 224–244 | matches all 335 citations |
+| the Trial's rule passes by chance about one time in twenty | The Ninety-Day Trial, p. 217 | lists all 720 orders of six weeks: 36 pass |
 
 ## If a check fails
 

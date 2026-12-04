@@ -26,7 +26,9 @@ import markdown
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "_site")
 SITE_URL = "https://mavioni.github.io/THE-GEOMETRY-OF-EXISTENCE/"
-MARK_NAMES = {"◆": "Commitment: a stance you choose and defend by argument",
+MARK_NAMES = {"○": "Failed: once widely believed, it did not survive testing",
+              "∎": "Proved: a mathematical proof",
+              "◆": "Commitment: a stance you choose and defend by argument",
               "●": "Evidence: a claim about how the world works, open to being proved wrong",
               "◇": "Analogy: a picture to think with; it shows a pattern, never proves one"}
 
@@ -67,12 +69,13 @@ def marks_in_text(h: str) -> str:
     for i, p in enumerate(parts):
         if p.startswith("<"):
             continue
-        parts[i] = re.sub("[◆●◇]", lambda g: f'<span class="mark" title="{MARK_NAMES[g.group(0)]}">{g.group(0)}</span>', p)
+        parts[i] = re.sub("[◆●◇○∎]", lambda g: f'<span class="mark" title="{MARK_NAMES[g.group(0)]}">{g.group(0)}</span>', p)
     return "".join(parts)
 
 
 def dress(h: str) -> str:
     h = h.replace(' align="center"', ' class="center"')
+    h = re.sub(r"<p>— ", r'<p class="source">— ', h)
     # kicker, subtitle
     h = re.sub(r"<p><sub>([^<]*)</sub></p>", r'<p class="kicker">\1</p>', h)
     h = re.sub(r"(</h1>\s*)<p><em>([^<]*)</em></p>", r'\1<p class="subtitle">\2</p>', h, count=1)
@@ -81,15 +84,20 @@ def dress(h: str) -> str:
         roman, mark, name = mm.group(1), mm.group(2) or "", mm.group(3)
         mk = f'<span class="mark" title="{MARK_NAMES[mark]}">&#{ord(mark)};</span>' if mark else ""
         return f'<h2 class="movement" id="{slug(name)}"><span class="roman">{roman}</span>{mk}<span>{name}</span></h2>'
-    h = re.sub(r"<h2>(I|II|III|IV|V|VI|VII|VIII|IX) · (?:([◆●◇]) )?([^<]+)</h2>", movement, h)
+    h = re.sub(r"<h2>(I|II|III|IV|V|VI|VII|VIII|IX|X) · (?:([◆●◇○∎]) )?([^<]+)</h2>", movement, h)
+    # a chapter's opening: the epigraph, its source and THE LAW
+    h = re.sub(r'<blockquote>(\s*<p><em>.*?</em></p>\s*<p class="source">— .*?</p>\s*<p><strong>THE LAW</strong>.*?</p>\s*)</blockquote>',
+               r'<blockquote class="epigraph opening">\1</blockquote>', h, flags=re.S)
+    h = re.sub(r"<p><strong>THE LAW</strong> · ", r'<p class="law"><strong>THE LAW</strong> ', h)
+    # the book's own warning boxes
+    h = re.sub(r"<blockquote>(\s*<p><strong>When this book is not enough)", r'<blockquote class="warning">\1', h)
     # the creed question on a chapter's first page
     h = re.sub(r"<blockquote>\s*<p><strong>(PEACE|LOVE|UNITY|RESPECT|ALL FOUR)</strong>",
                r'<blockquote class="creed"><p><strong>\1</strong>', h)
     # epigraphs: a quotation followed by its source
-    h = re.sub(r"<blockquote>(\s*<p><em>.*?</em></p>\s*<p>— .*?</p>\s*)</blockquote>",
+    h = re.sub(r"<blockquote>(\s*<p><em>.*?</em></p>\s*<p class=\"source\">— .*?</p>\s*)</blockquote>",
                r'<blockquote class="epigraph">\1</blockquote>', h, flags=re.S)
     # notes from the repository (not part of the book)
-    h = re.sub(r"<blockquote>(\s*<p><strong>A note from this repository)", r'<blockquote class="repo-note">\1', h)
     # the Reversal
     h = re.sub(r'(id="the-reversal".*?</h2>\s*)<blockquote>', r'\1<blockquote class="reversal">', h, flags=re.S)
     # the Witnesses
@@ -115,7 +123,11 @@ def dress(h: str) -> str:
             sum(bool(re.search(r"\d", c)) for c in cells) > len(cells) / 2
         if numeric:
             t = t.replace("<table>", '<table class="grid">', 1)
-        return f'<div class="table-wrap">{t}</div>'
+        # a cell that holds only a label (CELL, DAILY, PEACE) is set in small capitals
+        t = re.sub(r"<td>(<strong>[A-Z][A-Z ·’'−–0-9-]*</strong>)</td>", r'<td class="label">\1</td>', t)
+        head = re.search(r"<tr>(.*?)</tr>", t, flags=re.S)
+        cols = len(re.findall(r"<t[hd]", head.group(1))) if head else 0
+        return f'<div class="table-wrap{" wide" if cols >= 4 and not numeric else ""}">{t}</div>'
     h = re.sub(r"<table>.*?</table>", table, h, flags=re.S)
     # links between Markdown files become links between pages
     h = re.sub(r'href="([^"#:]*?)README\.md(#[^"]*)?"', lambda mm: f'href="{mm.group(1)}index.html{mm.group(2) or ""}"', h)
@@ -181,7 +193,7 @@ def shell(m, out_rel, title, body, *, part=0, description="", prev=None, nxt=Non
 <meta property="og:description" content="{desc}">
 <meta property="og:type" content="book">
 <meta property="og:url" content="{SITE_URL}{'' if out_rel == 'index.html' else out_rel}">
-<meta property="og:image" content="{SITE_URL}art/paintings/cover.jpg">
+<meta property="og:image" content="{SITE_URL}{m['paintings']['cover']}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{SITE_URL}{'' if out_rel == 'index.html' else out_rel}">
 <meta name="theme-color" content="#100e19">
@@ -244,12 +256,10 @@ def book_pages(m):
         before = ""
         if u["kind"] == "opener":
             part = m["parts"][u["part"]]
-            painting = m["paintings"][str(part["plate"])]
-            words = painting["words"]
-            sub = words.replace(part["kicker"].upper(), "", 1).replace(part["name"], "", 1).strip()
-            before = (f'<section class="night"><img class="painting" src="{rel(out_rel, painting["path"])}" '
-                      f'alt="{html.escape(words)}" width="420">'
-                      f'<h1 class="visually-hidden">{part["kicker"]}: {part["name"]}, {html.escape(sub)}</h1>'
+            painting = m["paintings"][part["painting"]]
+            before = (f'<section class="night"><img class="painting" src="{rel(out_rel, painting)}" '
+                      f'alt="{part["kicker"]}: {part["name"]}" width="420">'
+                      f'<h1 class="visually-hidden">{part["kicker"]}: {part["name"]}</h1>'
                       f'<p class="lede">{html.escape(u.get("intro", ""))}</p></section>')
             # the Markdown repeats the painting, the kicker, the title and the intro
             md = re.sub(r"\A.*?^# [^\n]*\n\n(?:\*[^\n]*\*\n\n)?", "", md, flags=re.S | re.M)
@@ -275,29 +285,32 @@ def contents_page(m):
 def home(m):
     out_rel = "index.html"
     r = lambda p: rel(out_rel, p)  # noqa: E731
-    first = next(u for u in m["units"] if u["title"] == "How to Carry This Book")
+
+    def page(title):
+        return r(html_path(next(u for u in m["units"] if u["title"] == title)["path"]))
+    first = page("How to Carry This Book")
     books = []
     for part in m["parts"]:
-        if not part["plate"]:
+        if not part["painting"]:
             continue
         opener = next(u for u in m["units"] if u["part"] == part["n"] and u["kind"] == "opener")
-        p = m["paintings"][str(part["plate"])]
-        sub = p["words"].replace(part["kicker"].upper(), "", 1).replace(part["name"], "", 1).strip()
-        books.append(f'<a href="{r(html_path(opener["path"]))}" class="part-{part["n"]}"><img src="{r(p["path"])}" '
+        n = sum(1 for u in m["units"] if u["part"] == part["n"] and u["kind"] != "opener")
+        what = f"{n} chapters" if part["n"] < 6 else f"{n} parts"
+        books.append(f'<a href="{r(html_path(opener["path"]))}" class="part-{part["n"]}"><img src="{r(m["paintings"][part["painting"]])}" '
                      f'alt="" loading="lazy"><small>{part["kicker"]}</small><span>{part["name"]}</span>'
-                     f'<em>{html.escape(sub)}</em></a>')
+                     f'<em>{what}</em></a>')
     hero = f"""<section class="night">
 <div class="hero">
-<img class="painting" src="{r('art/paintings/cover.jpg')}" alt="The cover of The Geometry of Everything">
+<img class="painting" src="{r(m['paintings']['cover'])}" alt="The cover of The Geometry of Everything">
 <div>
-<p class="kicker" style="text-align:inherit">Existence · Consciousness · Relation</p>
+<p class="kicker" style="text-align:inherit">A Manual for Life · The Evolved Edition</p>
 <h1>The Geometry of Everything</h1>
-<p class="sub">Earn Your Reality · A Manual for Life</p>
+<p class="sub">Existence Needs No Permission · Earn Your Reality</p>
 <p style="letter-spacing:.2em;font-family:'Cormorant Garamond',serif">MASSIMO VINCENT PANELLA</p>
-<p class="lines">Existence needs no permission.<br>Understanding is an opportunity.<br>Connection is a responsibility you may choose.</p>
+<p class="lines">Twenty-six chapters rebuilt on what the sciences of the mind have found: every claim marked, every finding graded, every “secret” put to the test.</p>
 <p class="creed">Peace, love and unity are what you bring. Respect is what you prove.</p>
 <div class="buttons">
-<a class="button" href="{r(html_path(first['path']))}">Start reading</a>
+<a class="button" href="{first}">Start reading</a>
 <a class="button ghost" href="{r('book/index.html')}">Contents</a>
 <a class="button ghost" href="{r(m['pdf'])}" download="The-Geometry-of-Everything.pdf">Download the PDF</a>
 </div>
@@ -307,27 +320,30 @@ def home(m):
 </section>"""
     body = f"""
 <h2>Five Books and a Summit</h2>
-<p>Two hundred and forty teachings in twenty-six chapters, rising like the shoulders of a mountain:
-first the Ground of existence; then the Light of consciousness; then the Bond of relation; then the
-Work by which you earn; then the Becoming by which you change. Above them stands the Summit: the
-geometry beneath it all, and the test that tries it.</p>
+<p><i>Twenty-six Laws in twenty-six chapters, five Books and a Summit, with every claim marked and every
+finding graded.</i> Each chapter opens with one Law, a single sentence to learn by heart, and moves in the
+same ten steps: the Teaching, the Mechanism, the Five Scales, the Witnesses, the Tale, the Secret, the
+Practice, the Reversal, the Ledger and the Song.</p>
 <div class="books">{''.join(books)}</div>
 
-<h2>Three marks</h2>
-<p>Every claim in this book is one of three kinds, and the book tells you which.</p>
+<h2>Four marks</h2>
+<p>Every claim in this book is one of four kinds, and the book tells you which.</p>
 <div class="marks">
 <div><b><span class="g">◆</span>Commitment.</b> A stance you choose and defend by argument, such as the floor of dignity. No experiment can prove a commitment, and this book never pretends one can.</div>
-<div><b><span class="g">●</span>Evidence.</b> A claim about how the world works, backed by history or research, and open to being proved wrong.</div>
-<div><b><span class="g">◇</span>Analogy.</b> A picture to think with, such as the cell that changes its kind, or the five scales of nature. An analogy shows a pattern. It never proves one.</div>
+<div><b><span class="g">●</span>Evidence.</b> A claim about how the world works, open to being proved wrong. Every one carries a grade: <b>A</b> robust, <b>B</b> solid but moderate or conditional, <b>C</b> preliminary, small or contested.</div>
+<div><b><span class="g">◇</span>Analogy.</b> A picture to think with. An analogy shows a pattern. It never proves one.</div>
+<div><b><span class="g">○</span>Failed.</b> A claim that was once widely believed and did not survive testing, printed so that you will know it when you meet it.</div>
 </div>
 
-<h2>Ways to read it</h2>
+<h2>How to use it</h2>
+<p><b>One practice at a time.</b> <i>This is the most important instruction in the book.</i> Choose one Practice,
+keep it until it runs without effort, usually two months or more, then add the next.</p>
 <ul>
-<li><a href="{r(html_path(first['path']))}">From the beginning</a>, one chapter a week: the book becomes a half-year's schooling.</li>
-<li>On <a href="{r('book/7-at-the-back/02-the-monthly-reading-cycle.html')}">the monthly cycle</a>, one day's reading for each day of the month.</li>
-<li>By <a href="{r('book/7-at-the-back/04-index-of-situations.html')}">what is happening in your life</a>: the Index of Situations.</li>
-<li>As a test: run <a href="{r('book/7-at-the-back/01-the-ninety-day-trial.html')}">the Ninety-Day Trial</a> and judge the book by your own life. The <a href="{r('workbook/index.html')}">workbook</a> has a sheet for every chapter.</li>
-<li>As an argument: <a href="{r('book/6-the-summit/02-how-this-book-could-be-wrong.html')}">How This Book Could Be Wrong</a> shows exactly where each claim could fail, and <a href="{r('checks/index.html')}">the checks</a> recompute its mathematics.</li>
+<li><a href="{first}">Read one chapter a week</a>, and the book becomes a half-year's schooling.</li>
+<li>Recall the Laws on <a href="{page('The Monthly Reading Cycle')}">the monthly cycle</a>, from memory first, then check.</li>
+<li>Open <a href="{page('Index of Situations')}">the Index of Situations</a> when life demands it.</li>
+<li>Run <a href="{page('The Ninety-Day Trial')}">the Ninety-Day Trial</a> and judge the book by your own life. The <a href="{r('workbook/index.html')}">workbook</a> has a sheet for every chapter.</li>
+<li>Read <a href="{page('How This Book Could Be Wrong')}">How This Book Could Be Wrong</a>, the <a href="{page('Errata of the Evolution')}">Errata of the Evolution</a>, and <a href="{r('checks/index.html')}">the checks</a>, which recompute its mathematics.</li>
 </ul>
 """
     write(out_rel, shell(m, out_rel, m["title"], body, before_main=hero, wide=True))
@@ -377,7 +393,9 @@ def main():
     checks_page(m)
     shutil.copy(os.path.join(ROOT, "checks", "verify_all.py"), os.path.join(OUT, "checks", "verify_all.py"))
     simple_page(m, "edition/audit-2026-12-02.md", "edition/audit-2026-12-02.html",
-                "The Audit of December 2026", wide=True)
+                "The Audit of the First Edition", wide=True)
+    simple_page(m, "edition/corrections.md", "edition/corrections.html",
+                "Corrections for the Next Edition", wide=True)
     with open(os.path.join(OUT, ".nojekyll"), "w") as f:
         f.write("")
     n = sum(len(files) for _, _, files in os.walk(OUT))

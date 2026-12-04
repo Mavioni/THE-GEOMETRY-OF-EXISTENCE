@@ -2,42 +2,56 @@
 
 # 25 · The Author
 
-*Story, Identity and Integration* &nbsp;·&nbsp; [Read the chapter](../book/5-the-becoming/25-the-author.md) <sub>(pp. 171–176)</sub>
+*Story, Identity and Integration* &nbsp;·&nbsp; [Read the chapter](../book/5-the-becoming/25-the-author.md) <sub>(pp. 174–179)</sub>
 
-> **LOVE** · *Can I love the person I was in every chapter of my story?*
-
-> **A note from this repository, not part of the book.** An [audit of this edition](../edition/audit-2026-12-02.md) found that this chapter can read as treating the wish to disappear as a normal stage of change. It is not a stage; it is a sign to get help. If you are thinking about ending your life, or that the world would be better without you, please talk to someone today: in the United States call or text **988**; anywhere else, find a free, confidential line at [findahelpline.com](https://findahelpline.com).
+> **THE LAW** · *You cannot change what happened; you can change what it means, and what you do next.*
 
 ## The Practice
 
-**Daily.** Each day, write three lines in your Archive: what happened, what it meant, what you will do next.
+*One practice at a time: choose one, keep it until it runs without effort, then add the next.* (How to Carry This Book)
 
-| Mon | Tue | Wed | Thu | Fri | Sat | Sun |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+**Daily.** If I catch the same scene from my day replaying a third time, then I write three lines about it in the third person, using my own name: what happened, what it meant, and the next concrete step, with a day.
 
-**Weekly.** Each week, name which of the five stages you lived in most, and one step toward Integration.
+**Dose.** Three lines, under five minutes, at most once a day. Optional, once only: the full protocol, fifteen to twenty minutes of your deepest thoughts and feelings on three or four days in a row. Stop if it floods you.
 
-> This week: 
->
-> &nbsp;
+**Grade.** ● B that distanced reflection eases distress, in laboratory studies; ● C that a written plan quiets an unfinished goal; ● B that the full writing protocol helps a little on average. The three-line form itself is untested: a commitment.
+
+**How you will know.** Before writing, rate from 0 to 10 how hard the scene pulls at you, and rate it again the next morning. After four weeks, compare the two columns. If the pull rises, or the writing floods you, stop.
+
+Tick each day you did it:
+
+| | Mon | Tue | Wed | Thu | Fri | Sat | Sun |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| Week 1 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+| Week 2 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+| Week 3 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+| Week 4 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+
+**Weekly.** Tell one part of your story to someone you trust, or ask for one of theirs, and listen to the end.
+
+| Week | My answer |
+|---|---|
+| 1 | |
+| 2 | |
+| 3 | |
+| 4 | |
 
 ## The Ledger
 
-Four questions, one for each word of the creed.
+Four questions, one for each word of the creed, each ending in a next step.
 
-| | Question | My answer |
+| | Question and next step | My answer |
 |---|---|---|
-| **Peace** | Did I make peace with one page of my past? | |
-| **Love** | Did I treat my younger self as someone worth forgiving? | |
-| **Unity** | Did I let someone hear my story, or hear theirs? | |
-| **Respect** | Did I author my day, or only endure it? | |
+| **Peace** | Did I make peace with one page of my past? Write its next line. | |
+| **Love** | Did I treat my younger self with understanding? Name one thing they could not have known then. | |
+| **Unity** | Did I let someone hear my story, or hear theirs? Ask one question, and listen to the end. | |
+| **Respect** | Did I author my day, or only endure it? Choose one scene of tomorrow to write on purpose. | |
 
 ## Where it stops working
 
-*The Reversal, the place where the teaching stops working:*
+*The Reversal: where the teaching stops working, and when to seek help this book cannot give.*
 
-> Not every life must be read as a hero’s journey, and not every suffering resolves into redemption. Forcing a tidy story onto pain can be its own denial. And if writing about a hard memory floods you rather than settles you, stop and seek support. The research shows benefits on average, not for every person at every moment.
+> Not every life is a hero’s journey, and not every suffering resolves into redemption; forcing a tidy story onto pain can be its own denial. If writing about a hard memory floods you rather than settles you, stop and seek support: trauma-focused therapies work, and a therapist can pace the work. If your story includes harm done to you as a child, the blame belongs to whoever harmed you, and the work of meaning belongs with a trained therapist, not a notebook. If you are thinking about ending your life, or are in danger now, contact emergency services or a crisis line today; in the United States, call or text 988.
 
 ## To carry
 

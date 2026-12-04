@@ -14,8 +14,9 @@ This book did not begin on its first page. It is the place where many rivers of 
 - **Home Base.** The user’s manual for your own mind: the predicting brain, suggestion and hypnosis, and the dark half of influence with the lights on.
 - **Lingua Rotarum and Clavicula Nullius.** The Language of the Wheels: marks, stems and the Kamea of the Sun, a notation for attention built from real mathematics.
 - **Vindicated.** The myth of Shatter, and the five stages from Control to Integration: *I don’t have to be God to be myself.*
+- **The sciences of the mind.** New to this edition: what a century of experiments in psychology has found about attention, emotion, habit, influence, love, power and change, with every finding graded by how well it has held up, and the popular “secrets” that did not.
 
-Every river was tested on the way in. What could not survive the test was left on the bank.
+Every river was tested on the way in. What could not survive the test was left on the bank, and this edition says where it was left, so that you can test the testing.
 
 ---
 

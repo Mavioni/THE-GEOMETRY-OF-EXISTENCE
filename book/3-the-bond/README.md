@@ -1,4 +1,4 @@
-<p align="center"><img src="../../art/paintings/3-the-bond.jpg" alt="BOOK THREE The Bond Relation" width="300"></p>
+<p align="center"><img src="../../art/paintings/3-the-bond.jpg" alt="Book Three: The Bond" width="300"></p>
 
 <sub>BOOK THREE</sub>
 

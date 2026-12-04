@@ -164,7 +164,7 @@ blockquote {
   border-left: 2px solid var(--accent); color: var(--ink-soft);
 }
 blockquote.epigraph { border: 0; text-align: center; padding: 0; font-size: 1.12em; }
-blockquote.epigraph p:last-child:not(:first-child) {
+blockquote p.source {
   font-style: normal; font-family: "Cormorant Garamond", serif; color: var(--muted); font-size: .9em;
 }
 blockquote.creed {
@@ -177,7 +177,17 @@ blockquote.reversal {
   padding: .9rem 1.2rem; color: var(--ink);
 }
 
-blockquote.repo-note {
+blockquote.opening { margin-bottom: 2.4rem; }
+blockquote.opening p.law {
+  font-style: normal; font-family: "Cormorant Garamond", serif; color: var(--ink); font-size: 1.3rem;
+  line-height: 1.35; margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--rule);
+}
+blockquote.opening p.law strong {
+  display: block; color: var(--vermilion); letter-spacing: .3em; font-size: .72rem; font-weight: 600;
+  margin-bottom: .3rem;
+}
+blockquote.opening p.law em { font-style: italic; }
+blockquote.warning, blockquote.repo-note {
   background: var(--card); border: 1px solid var(--rule); border-left: 4px solid var(--vermilion);
   border-radius: 6px; padding: .8rem 1.1rem; color: var(--ink); font-size: .95rem; margin: 1.4rem 0 2rem;
 }
@@ -200,11 +210,12 @@ table { border-collapse: collapse; width: 100%; margin: 1.2rem 0 1.6rem; font-si
 th, td { text-align: left; vertical-align: top; padding: .5rem .6rem; border-bottom: 1px solid var(--rule); }
 th { font-family: "Cormorant Garamond", serif; letter-spacing: .12em; font-weight: 600; font-size: .85rem; color: var(--muted); }
 thead tr:has(th:empty:only-child), thead:not(:has(th:not(:empty))) { display: none; }
-td:first-child:has(strong:only-child) strong, td.label {
+td.label strong {
   font-family: "Cormorant Garamond", serif; letter-spacing: .2em; color: var(--accent);
   font-weight: 600; font-size: .82rem; white-space: nowrap;
 }
 .table-wrap { overflow-x: auto; }
+.table-wrap.wide { width: min(60rem, calc(100vw - 2rem)); position: relative; left: 50%; transform: translateX(-50%); }
 table.grid td { text-align: center; font-variant-numeric: lining-nums tabular-nums; }
 
 /* verse */

@@ -2,40 +2,56 @@
 
 # 5 · Know the One Who Knows
 
-*Self-Knowledge and Identity* &nbsp;·&nbsp; [Read the chapter](../book/2-the-light/05-know-the-one-who-knows.md) <sub>(pp. 53–57)</sub>
+*Self-Knowledge and Identity* &nbsp;·&nbsp; [Read the chapter](../book/2-the-light/05-know-the-one-who-knows.md) <sub>(pp. 50–55)</sub>
 
-> **RESPECT** · *Do I respect the person I actually am, not only the one I perform?*
+> **THE LAW** · *Know yourself by what you do and by what others see, not only by what you feel inside.*
 
 ## The Practice
 
-**Daily.** Each evening, write one honest line: “Today I was ___.”
+*One practice at a time: choose one, keep it until it runs without effort, then add the next.* (How to Carry This Book)
 
-| Mon | Tue | Wed | Thu | Fri | Sat | Sun |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+**Daily.** If I plug in my phone to charge at night, then I write one line: Today I did \_\_\_\_\_, and it served \_\_\_\_\_, naming one thing I did and would do again and the value it served. An act, not a verdict on who I am.
 
-**Weekly.** Each week, ask one trusted person, “What do you see in me that I might not see?” and listen without defending.
+**Dose.** One line, under a minute, for four weeks. Write what you did, never why you failed.
 
-> This week: 
->
-> &nbsp;
+**Grade.** ● B that other people’s views and a step back make self-knowledge more accurate; ● C for this daily line as a practice.
+
+**How you will know.** At the end of week four, read the lines through once. Count which values appear and which acts repeat. Choose one act to make easier next month.
+
+Tick each day you did it:
+
+| | Mon | Tue | Wed | Thu | Fri | Sat | Sun |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| Week 1 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+| Week 2 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+| Week 3 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+| Week 4 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+
+**Weekly.** Once a week, ask one trusted person one question: What is one thing I do that you would like to see more of? Listen without defending. Ask a different person each time, or the same one no more than monthly.
+
+| Week | My answer |
+|---|---|
+| 1 | |
+| 2 | |
+| 3 | |
+| 4 | |
 
 ## The Ledger
 
-Four questions, one for each word of the creed.
+Four questions, one for each word of the creed, each ending in a next step.
 
-| | Question | My answer |
+| | Question and next step | My answer |
 |---|---|---|
-| **Peace** | Was I at peace with who I actually was today? | |
-| **Love** | Did I let someone see the real me? | |
-| **Unity** | Did I play a part so long that I forgot the person beneath it? | |
-| **Respect** | Did my private conduct match my public face? | |
+| **Peace** | Did I act today, in one thing, like the person I mean to be? Name it, and do it again tomorrow. | |
+| **Love** | Did I let someone see the real me? Share one true thing this week. | |
+| **Unity** | Did I play a part so long that I forgot the person beneath it? Set down one costume tomorrow. | |
+| **Respect** | Did my private conduct match my public face? Close one gap, in the smallest way. | |
 
 ## Where it stops working
 
-*The Reversal, the place where the teaching stops working:*
+*The Reversal: where the teaching stops working, and when to seek help this book cannot give.*
 
-> Self-examination can rot into self-absorption, an endless inward spiral that never acts. Know yourself in order to live better among others, not instead of living. And no one fully knows themselves alone: ask the people who love you what they see.
+> Self-examination can rot into self-absorption, an inward spiral that never acts. Know yourself in order to live better among others, not instead of living. If looking inward keeps turning up shame that will not lift, or the thought that you are worthless, that is not insight. It may be depression or an old wound speaking, and it calls for a professional, not more journaling. Ask for feedback only from people who wish you well; feedback used as a weapon is not knowledge. If you are thinking about ending your life, or are in danger now, contact emergency services or a crisis line today; in the United States, call or text 988.
 
 ## To carry
 

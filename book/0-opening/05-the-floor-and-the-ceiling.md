@@ -1,6 +1,6 @@
 # The Floor and the Ceiling
 
-<p align="center"><img src="../../art/figures/0-the-floor-and-the-ceiling.png" alt="One year of an honest ledger. Respect rises with conduct and falls with a breach; the floor of dignity never moves." width="282"></p>
+<p align="center"><img src="../../art/figures/0-the-floor-and-the-ceiling.png" alt="One year of an honest ledger. Respect rises with conduct and falls with a breach; the floor of dignity never moves." width="338"></p>
 
 <p align="center"><sub><i>One year of an honest ledger. Respect rises with conduct and falls with a breach; the floor of dignity never moves.</i></sub></p>
 
@@ -14,17 +14,19 @@ Between them stands a third kind. **Role courtesy is offered** to an office or a
 
 What is **extracted** by threat is not respect. It is fear wearing respect’s mask. Fear obeys while you are watching. Respect keeps faith when you are gone.
 
+The evidence leans the same way. People accept decisions, even ones that go against them, and obey rules when no one is watching, far more when they feel they were treated fairly and with dignity by those in authority [Tyler 2006]. *(● B)* Two roads lead to rank among humans: *dominance*, which is taken by fear, and *prestige*, which is given freely to those whose skill and generosity others value. Both work, but they feel different from below, and only prestige is followed willingly [Henrich & Gil-White 2001; Cheng et al. 2013]. *(● B)*
+
 ## The Ledger
 
-Human beings are a species that remembers. Every community that ever lasted has kept a running account of who helps and who takes; biologists who model the evolution of cooperation call this *indirect reciprocity*, and they count it among the engines that made large human societies possible at all. Your reputation is the memory of a people.
+Human beings are a species that remembers. Human communities everywhere track who helps and who takes *(● B)*; biologists who model the evolution of cooperation call this *indirect reciprocity*, and they count it among the engines that made large human societies possible at all. Your reputation is the memory of a people.
 
-So keep your own account, honestly, in three columns:
+So keep your own account, honestly, in three columns. Keep it about *your own conduct*: never a tally of what others owe you, and never a measure of your worth, for worth is on the floor and the floor is not in the ledger. Above all, do not keep score inside your closest bonds. Partners and friends who count what they give against what they get are, on average, less satisfied than those who simply meet each other’s needs [Clark & Mills 1979]. *(● B)*
 
 - **Given:** the dignity you extended freely, asking nothing.
 - **Earned:** the trust you built by keeping your word.
 - **Spent:** the standing you lost through your own lapses.
 
-The ledger does not lie unless you do. Count care as conduct: the meal cooked, the night sat up with a sick friend, the work no one applauds.
+The ledger does not lie unless you do. Count care as conduct: the meal cooked, the night sat up with a sick friend, the work no one applauds. And close every page with a next step, not a verdict. A ledger that only tallies lapses becomes a whip, and the whip teaches hiding, not growing [Breines & Chen 2012]. *(● B)*
 
 ## The starting balance
 

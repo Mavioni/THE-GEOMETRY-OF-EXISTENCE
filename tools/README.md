@@ -17,7 +17,7 @@ edition/The-Geometry-of-Everything.pdf
 | Script | What it does | Needs |
 |---|---|---|
 | [`book.py`](book.py) | **The map of the book**: which pages become which file. Edit this when a new edition changes the page numbers. | nothing |
-| [`extract.py`](extract.py) | Reads the typesetting itself (fonts, sizes, colours and positions) to decide what each line is: a title, a teaching, a table, a verse, a caption. Writes the Markdown book and renders every painting, plate and figure. | PyMuPDF, Pillow |
+| [`extract.py`](extract.py) | Reads the typesetting itself (each font's weight and slant, sizes, colours, indents, and the drawn bullets, quotation bars and table rules) to decide what each line is: a title, a Law, a teaching, a table, a verse, a caption. Keeps the PDF's links (the 268 sources) and copies every picture out of the PDF unchanged. | PyMuPDF |
 | [`build_pages.py`](build_pages.py) | Writes the contents page, the gallery and the workbook from `book/manifest.json`. | nothing |
 | [`build_site.py`](build_site.py) | Turns the Markdown into the website, styled like the printed book, using [`site/style.css`](site/style.css) and [`site/script.js`](site/script.js). Runs the checks and puts their output on the site. | markdown |
 | [`check_coverage.py`](check_coverage.py) | Compares every word printed in the PDF with the Markdown and lists anything missing. | PyMuPDF |
@@ -34,8 +34,8 @@ or one step at a time: `make book`, `make check`, `make coverage`, `make site`, 
 ## A new edition
 
 1. Replace `edition/The-Geometry-of-Everything.pdf` with the new PDF.
-2. Update the page numbers in [`book.py`](book.py) (the PDF's own outline lists where each chapter starts).
-3. Run `make all`. If `make coverage` reports missing words, the new layout has something the extractor does not yet recognise; the report names the file.
+2. Update the page numbers in [`book.py`](book.py): each chapter starts on the page with its 25.5-point title.
+3. Run `make all`. If `make coverage` reports missing words, the new layout has something the extractor does not yet recognise; the report names the file. If a check fails, decide whether the book or the check is wrong; an error in the book goes into `edition/corrections.md`.
 4. Update the size, page count and SHA-256 in [`edition/README.md`](../edition/README.md) and the root README.
 
 ## The website

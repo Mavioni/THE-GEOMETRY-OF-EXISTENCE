@@ -11,12 +11,12 @@ You need a free GitHub account. Go to **[Issues → New issue](https://github.co
 | You found… | Use the form |
 |---|---|
 | an error of fact, a wrong date or source, a misquotation, a typing error | **A correction to the text** |
-| a claim carrying the wrong mark (◆ commitment, ● evidence, ◇ analogy) | **A mark is wrong** |
+| a claim carrying the wrong mark (◆ commitment, ● evidence, ◇ analogy, ○ failed) or the wrong grade (A, B, C) | **A mark is wrong** |
 | a check in `checks/verify_all.py` that fails | **A check failed** |
-| evidence for or against one of the twelve predictions | **A prediction tested** |
+| evidence for or against one of the thirteen predictions | **A prediction tested** |
 | the result of running the Ninety-Day Trial on your own life | **A Ninety-Day Trial result** |
 
-The book's promise: *each edition will publish what changed and why. A claim that fails is removed, and the removal is recorded, never silently erased.* Corrections you report may be listed, with your name if you agree, in the next edition.
+The book's promise: *every edition publishes what changed and why.* Errors already found are listed in [Corrections for the Next Edition](edition/corrections.md); corrections you report may be listed there, with your name if you agree.
 
 ## Changing the repository
 
@@ -34,6 +34,7 @@ make serve      # read the website at http://localhost:8000
 
 - `checks/verify_all.py` uses only the Python standard library, so anyone can run it.
 - After `make book`, `make coverage` must report **0 missing**. The automatic checks on GitHub also re-cut the PDF and fail if the committed Markdown differs.
+- A check may report **open** only for an error listed in `edition/corrections.md` and registered in `KNOWN` in `checks/verify_all.py`; any other error must fail.
 
 When you open a pull request, list what changed, one line per change.
 

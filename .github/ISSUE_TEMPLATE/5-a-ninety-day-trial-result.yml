@@ -6,30 +6,38 @@ body:
   - type: markdown
     attributes:
       value: |
-        *"Run it honestly and the result will be yours, whichever way it falls."* (The Ninety-Day Trial, p. 205) A failure is a result, and it counts. Share only what you are comfortable making public.
-  - type: textarea
-    id: prediction
+        *"Whatever the result, the book wants to know, including Trials you started and stopped. A book that hears only from its successes learns nothing."* (The Ninety-Day Trial) Share only what you are comfortable making public.
+  - type: input
+    id: practice
     attributes:
-      label: Your sealed prediction (Day 0)
+      label: The one Practice you ran (chapter)
     validations:
       required: true
   - type: textarea
-    id: behaviours
+    id: card
     attributes:
-      label: The behaviours you counted, at baseline and at Day 90
+      label: Your Day 0 card
+      description: Your primary behaviour, your two control behaviours, the change you predicted, and how sure you were (0 to 100).
     validations:
       required: true
   - type: dropdown
-    id: rater
+    id: result
     attributes:
-      label: Did someone who sees you often rate you each week?
+      label: The rule on Day 90
+      description: Each of weeks 11 to 13 better than every one of the three baseline weeks?
       options:
-        - "Yes"
-        - "No"
-  - type: textarea
-    id: verdict
-    attributes:
-      label: The verdict
-      description: Compared with your own starting trend. What worked, what did not, what you will keep.
+        - Primary passed, controls did not
+        - Primary and controls all passed
+        - Primary did not pass
+        - I stopped before Day 90
     validations:
       required: true
+  - type: textarea
+    id: totals
+    attributes:
+      label: Your weekly totals (optional)
+      description: Weeks −2 to 13 for the primary and both controls, and your rater's scores if you had one.
+  - type: textarea
+    id: notes
+    attributes:
+      label: What you think happened

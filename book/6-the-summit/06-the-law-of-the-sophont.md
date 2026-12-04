@@ -1,5 +1,8 @@
 # The Law of the Sophont
 
+*A song in the manner of Kipling’s “The Law of the Jungle”, written for this book. Like every Song here, it is for*<br>
+*memory, not proof: each line stands on a chapter, and the chapter is where to test it.*
+
 *These are the Laws of the Living, as plain as the bread on the board,*<br>
 &emsp;*And the one who keeps them is rich, though he never be lord.*
 
@@ -29,4 +32,4 @@
 
 ---
 
-<p align="center">[← Epilogue: The Sophont](03-epilogue-the-sophont.md) &nbsp;·&nbsp; [Contents](../README.md) &nbsp;·&nbsp; [The Ninety-Day Trial →](../7-at-the-back/01-the-ninety-day-trial.md)</p>
+<p align="center">[← Epilogue: The Sophont](05-epilogue-the-sophont.md) &nbsp;·&nbsp; [Contents](../README.md) &nbsp;·&nbsp; [The Ninety-Day Trial →](../7-at-the-back/01-the-ninety-day-trial.md)</p>

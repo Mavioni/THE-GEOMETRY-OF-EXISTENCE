@@ -1,4 +1,4 @@
-<p align="center"><img src="../../art/paintings/1-the-ground.jpg" alt="BOOK ONE The Ground Existence" width="300"></p>
+<p align="center"><img src="../../art/paintings/1-the-ground.jpg" alt="Book One: The Ground" width="300"></p>
 
 <sub>BOOK ONE</sub>
 

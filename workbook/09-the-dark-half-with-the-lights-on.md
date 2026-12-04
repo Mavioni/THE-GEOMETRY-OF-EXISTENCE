@@ -4,38 +4,54 @@
 
 *Mentalism, Manipulation and Defence* &nbsp;·&nbsp; [Read the chapter](../book/2-the-light/09-the-dark-half-with-the-lights-on.md) <sub>(pp. 74–79)</sub>
 
-> **RESPECT** · *Am I being persuaded, or steered?*
+> **THE LAW** · *Learn how minds are steered, so that no one steers yours unseen; and steer no one in the dark.*
 
 ## The Practice
 
-**Daily.** Each day, when someone asks you for a fast yes, take a pause before you answer.
+*One practice at a time: choose one, keep it until it runs without effort, then add the next.* (How to Carry This Book)
 
-| Mon | Tue | Wed | Thu | Fri | Sat | Sun |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+**Daily.** If someone asks me for a fast yes (money, a signature, a promise), then I say I’ll answer tomorrow, and before I answer I write the lever in one word: gift, consistency, crowd, authority, liking, scarcity or we.
 
-**Weekly.** Each week, review one decision: which lever was pulled, and did you choose freely?
+**Dose.** Every fast request, for four weeks. A real emergency is exempt; a manufactured deadline is not.
 
-> This week: 
->
-> &nbsp;
+**Grade.** ● B for learning to name manipulation techniques in advance; ● C for the overnight delay as a personal rule.
+
+**How you will know.** Tally the requests you delayed, and how many you still granted the next day. If the next-day answer often differs from your first impulse, the pause is working.
+
+Tick each day you did it:
+
+| | Mon | Tue | Wed | Thu | Fri | Sat | Sun |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| Week 1 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+| Week 2 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+| Week 3 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+| Week 4 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+
+**Weekly.** Learn one manipulation technique by name and note one place you saw it used.
+
+| Week | My answer |
+|---|---|
+| 1 | |
+| 2 | |
+| 3 | |
+| 4 | |
 
 ## The Ledger
 
-Four questions, one for each word of the creed.
+Four questions, one for each word of the creed, each ending in a next step.
 
-| | Question | My answer |
+| | Question and next step | My answer |
 |---|---|---|
-| **Peace** | Did pressure rush me today? | |
-| **Love** | Did I keep my circle close when someone tried to separate me from it? | |
-| **Unity** | Did I influence anyone in a way I would be ashamed to show them? | |
-| **Respect** | Did I persuade, or did I steer? | |
+| **Peace** | Did pressure rush me today? Next time, say “tomorrow” first. | |
+| **Love** | Did I stay close to my people when someone wanted me apart from them? Call one of them. | |
+| **Unity** | Did any circle I belong to make a question feel like disloyalty? Ask it anyway, once, and kindly. | |
+| **Respect** | Did I persuade, or did I steer? If I steered, tell them. | |
 
 ## Where it stops working
 
-*The Reversal, the place where the teaching stops working:*
+*The Reversal: where the teaching stops working, and when to seek help this book cannot give.*
 
-> Do not let this chapter make you paranoid. Most influence in ordinary life is honest, and most people are not running techniques on you. Suspecting everyone is its own trap; it isolates you as surely as a manipulator would. Keep your guard in proportion. And if you think you are inside a coercive relationship or group, reach out to someone outside it and to professional help.
+> Do not let this chapter make you paranoid. Most influence in ordinary life is honest, and suspecting everyone isolates you as surely as a manipulator would. If you think you are inside a coercive relationship or group, reach out to someone outside it, and to a professional or a domestic-abuse service that can help you plan a safe way out. If you are thinking about ending your life, or are in danger now, contact emergency services or a crisis line today; in the United States, call or text 988.
 
 ## To carry
 

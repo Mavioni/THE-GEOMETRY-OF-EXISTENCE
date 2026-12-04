@@ -4,9 +4,8 @@
     python3 tools/check_coverage.py
 
 For each file in book/, every word on its pages in the PDF must appear in
-the file, as often as it is printed. Not counted: running heads, page
-numbers, the labels inside figures (the images carry them), and the pages
-tools/book.py lists as skipped. Exits non-zero if anything is missing.
+the file, as often as it is printed. Not counted: page numbers, and the
+pages tools/book.py lists as skipped. Exits non-zero if anything is missing.
 Requires PyMuPDF.
 """
 from __future__ import annotations
@@ -23,8 +22,6 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import book as B          # noqa: E402
 import extract as X       # noqa: E402
 
-ROOT = X.ROOT
-
 
 def words(text: str) -> Counter:
     text = text.replace("’", "'").replace("‘", "'").lower()
@@ -37,36 +34,33 @@ def markdown_words(path: str) -> Counter:
     alts = " ".join(re.findall(r'alt="([^"]*)"', text))
     text = re.sub(r"<[^>]+>", " ", text)            # HTML tags
     text = re.sub(r"\]\([^)]*\)", "] ", text)       # link targets
-    text = text.replace("*", "").replace("\\", "")    # emphasis and escapes
+    text = text.replace("*", "").replace("\\", "")  # emphasis and escapes
     return words(html.unescape(text + " " + alts))
 
 
 def main() -> int:
-    doc = pymupdf.open(os.path.join(ROOT, B.PDF))
-    missing_total = 0
-    printed_total = 0
+    doc = pymupdf.open(os.path.join(X.ROOT, B.PDF))
+    fonts = X.Fonts(doc)
+    missing_total = printed_total = 0
     for u in B.UNITS:
-        first, last, part, file, title, kind = u
-        path = os.path.join(ROOT, "book", B.PARTS[part]["dir"], file)
+        path = os.path.join(X.ROOT, "book", B.PARTS[u[1]]["dir"], u[2])
         printed = Counter()
-        for n in range(first, last + 1):
-            if n in B.SKIPPED_PAGES:
-                continue
-            page = doc[n - 1]
-            if n in B.PAINTED_PAGES:
-                printed += words(" ".join(X.plain(p.runs) for chars in X.page_chars_lines(page)
-                                          for p in X.make_pieces(chars)))
-                continue
-            rows, _hidden = X.read_page(page)
-            for kind_, obj in rows:
-                if kind_ == "row":
-                    printed += words(" ".join(X.plain(p.runs) for p in obj))
-        have = markdown_words(path)
-        missing = printed - have
+        headers = set()
+        for n in B.pages(u):
+            page = X.read_page(doc, fonts, n)
+            for it in page.items:
+                if isinstance(it, X.Line):
+                    key = (it.text, round(it.x0))
+                    if it.bold and it.size <= X.SMALL + 0.1 and key in headers:
+                        continue            # a table header repeated at the top of a page
+                    if it.bold and it.size <= X.SMALL + 0.1:
+                        headers.add(key)
+                    printed += words(X.plain(it.runs))
+        missing = printed - markdown_words(path)
         printed_total += sum(printed.values())
         if missing:
             missing_total += sum(missing.values())
-            print(f"MISSING in {os.path.relpath(path, ROOT)}: {dict(missing)}")
+            print(f"MISSING in {os.path.relpath(path, X.ROOT)}: {dict(missing)}")
     print(f"{printed_total} printed words checked; {missing_total} missing.")
     return 1 if missing_total else 0
 

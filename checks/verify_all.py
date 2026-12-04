@@ -5,14 +5,15 @@
     python3 checks/verify_all.py -v       also show each computed value
     python3 checks/verify_all.py -k kamea run only the checks whose name contains "kamea"
 
-The Summit of the book ("The Geometry of Everything", pages 185-193) says that
+The Summit of the book ("The Geometry of Form", pages 196-202) says that
 every figure there "is computed, not sketched" and that "every sum has been
 checked". This program checks them again, from the definitions printed in the
 book, using nothing but the Python standard library.
 
-It also checks what the book says about itself: 240 teachings numbered
-straight through 26 chapters, nine movements in every chapter, the mark each
-movement carries, the monthly reading cycle and the Index of Situations. Those
+It also checks what the book says about itself: 26 Laws, at most six
+Teachings each, ten steps in every chapter with the marks they carry, a grade
+on every finding, a source for every citation, the monthly reading cycle, the
+Index of Situations and the Ninety-Day Trial's one-in-twenty rule. Those
 checks read the Markdown book in book/, so they test the text as printed.
 
 Each check names the page it answers to. A failure is an error in the book or
@@ -44,9 +45,22 @@ def check(name, where):
 class Notes:
     def __init__(self):
         self.lines = []
+        self.opened = []
 
     def __call__(self, msg):
         self.lines.append(msg)
+
+    def open(self, msg):
+        """A known error in the edition, listed for the next one. Anything new still fails."""
+        self.opened.append(msg)
+
+
+# Errors in the edition that a check has found and that are listed in
+# edition/corrections.md for the next edition. A check reports them as
+# "open"; it fails on any error not listed here.
+KNOWN = {
+    "duplicate teachings": {("12.1", "22.3")},
+}
 
 
 def close(a, b, tol):
@@ -104,6 +118,10 @@ def table(text):
 # II. The Trit  (p. 185)
 # ---------------------------------------------------------------------------
 
+def FORM_TEXT():
+    return read("6-the-summit/03-the-geometry-of-form.md")
+
+
 def to_balanced_ternary(n: int) -> str:
     """Spell n with the digits T (−1), 0 and 1."""
     if n == 0:
@@ -127,27 +145,28 @@ def from_balanced_ternary(s: str) -> int:
     return v
 
 
-@check("balanced ternary: 37 = 1101, 111 = 11010, −5 = T11, as printed", "II. The Trit, p. 185")
+@check("balanced ternary: 37 = 1101, 111 = 11010, −5 = T11, as printed", "II. The Trit, p. 196")
 def _(note):
     want = {37: "1101", 111: "11010", -5: "T11"}
     for n, s in want.items():
         assert to_balanced_ternary(n) == s, (n, to_balanced_ternary(n))
         assert from_balanced_ternary(s) == n
-    # the table in the book, read from the Markdown
-    rows = table(section(read("6-the-summit/01-the-geometry-of-everything.md"), r"II\. The Trit"))
-    head, body = rows[0], rows[1:]
-    weights = [int(x) for x in head[1:]]
-    assert weights == [81, 27, 9, 3, 1], weights
-    for r in body:
+    # the table in the book, read from the Markdown: five digits under the
+    # place values 81, 27, 9, 3 and 1 (which the edition leaves unprinted)
+    rows = [r for r in table(section(FORM_TEXT(), r"II\. The Trit")) if r[0]]
+    weights = [81, 27, 9, 3, 1]
+    for r in rows:
         n = int(r[0].replace("=", "").replace("−", "-"))
-        value = sum(w * {"T": -1, "0": 0, "1": 1, "": 0}[d] for w, d in zip(weights, r[1:]))
+        digits = r[-5:]
+        value = sum(w * {"T": -1, "0": 0, "1": 1, "": 0}[d] for w, d in zip(weights, digits))
         assert value == n, (r, value)
+    assert [r[0] for r in rows] == ["37 =", "111 =", "−5 ="], rows
     note("the printed table spells 37, 111 and −5 correctly")
     # the identities named beside it
     assert 27 + 9 + 1 == 37 and 81 + 27 + 3 == 111 and -9 + 3 + 1 == -5
 
 
-@check("every whole number has exactly one balanced-ternary spelling (all of −29 524 … 29 524)", "II. The Trit, p. 185")
+@check("every whole number has exactly one balanced-ternary spelling (all of −29 524 … 29 524)", "II. The Trit, p. 196")
 def _(note):
     k = 10                                   # all spellings of up to ten digits
     seen = {}
@@ -162,7 +181,7 @@ def _(note):
     note(f"3^{k} = {3 ** k} spellings, each a different number, covering every number from −{half} to {half}")
 
 
-@check("cost b / ln b: least at e; base 2 ≈ 2.885, base 3 ≈ 2.731, base 4 = base 2; three is a little over 5% cheaper", "II. The Trit, p. 186")
+@check("cost b / ln b: least at e; base 2 ≈ 2.885, base 3 ≈ 2.731, base 4 = base 2; three is a little over 5% cheaper", "II. The Trit, p. 197")
 def _(note):
     def cost(b):
         return b / math.log(b)
@@ -189,7 +208,7 @@ T_NORMS = {
 }
 
 
-@check("honesty 0.9 AND kindness 0.2: minimum 0.20, product 0.18, Łukasiewicz 0.10; the average 0.55", "III, p. 186; The Kept Middle, p. 18")
+@check("honesty 0.9 AND kindness 0.2: minimum 0.20, product 0.18, Łukasiewicz 0.10; the average 0.55", "III, p. 197; The Kept Middle, p. 16")
 def _(note):
     a, b = F(9, 10), F(2, 10)
     got = [f(a, b) for f in T_NORMS.values()]
@@ -198,7 +217,7 @@ def _(note):
     note("0.20, 0.18, 0.10 — and 0.55 for the average")
 
 
-@check("every one of the three ANDs is at most the smaller input (checked on a 0.01 grid)", "III, p. 186")
+@check("every one of the three ANDs is at most the smaller input (checked on a 0.01 grid)", "III, p. 197")
 def _(note):
     grid = [F(i, 100) for i in range(101)]
     for f in T_NORMS.values():
@@ -243,12 +262,12 @@ def alternator(mine, theirs):
     return "D" if len(mine) % 2 == 0 else "C"
 
 
-@check("the classic payoffs make a prisoner's dilemma: 5 > 3 > 1 > 0 and 2·3 > 5 + 0", "V, p. 188")
+@check("the classic payoffs make a prisoner's dilemma: 5 > 3 > 1 > 0 and 2·3 > 5 + 0", "V, p. 198")
 def _(note):
     assert T_ > R_ > P_ > S_ and 2 * R_ > T_ + S_
 
 
-@check("tit-for-tat earns 3/(1−w); the defector 5 + w/(1−w); the alternator 5/(1−w²)", "V, p. 188")
+@check("tit-for-tat earns 3/(1−w); the defector 5 + w/(1−w); the alternator 5/(1−w²)", "V, p. 198")
 def _(note):
     for w in (0.3, 0.5, 0.6, 2 / 3, 0.8, 0.9):
         assert close(play(tit_for_tat, tit_for_tat, w), 3 / (1 - w), 1e-6)
@@ -257,7 +276,7 @@ def _(note):
     note("simulated games agree with the three formulas at w = 0.3 … 0.9")
 
 
-@check("the steady defector is held off exactly when w ≥ 1/2; the alternator exactly when w ≥ 2/3", "V, p. 188")
+@check("the steady defector is held off exactly when w ≥ 1/2; the alternator exactly when w ≥ 2/3", "V, p. 198")
 def _(note):
     assert F(T_ - R_, T_ - P_) == F(1, 2)
     assert F(T_ - R_, R_ - S_) == F(2, 3)
@@ -271,7 +290,7 @@ def _(note):
     note("exact arithmetic on every w = 0.001 … 0.999")
 
 
-@check("a lone cooperator among defectors still loses", "V, p. 188")
+@check("a lone cooperator among defectors still loses", "V, p. 198")
 def _(note):
     for w in (0.5, 0.9, 0.99):
         assert play(tit_for_tat, always_defect, w) < play(always_defect, always_defect, w)
@@ -281,7 +300,7 @@ def _(note):
 # VI. Isomorphism  (p. 189)
 # ---------------------------------------------------------------------------
 
-@check("the logarithm turns multiplication into addition, one-to-one", "VI, p. 189")
+@check("the logarithm turns multiplication into addition, one-to-one", "VI, p. 199")
 def _(note):
     xs = [F(1, 7), F(1, 2), 1, 2, 3, F(22, 7), 10, 1000]
     for x in xs:
@@ -298,13 +317,13 @@ def _(note):
 # ---------------------------------------------------------------------------
 
 def kamea():
-    rows = table(section(read("6-the-summit/01-the-geometry-of-everything.md"), r"VII\. The Kamea"))
+    rows = table(section(FORM_TEXT(), r"VII\. The Kamea"))
     sq = [[int(x) for x in r] for r in rows if all(r)]
     assert len(sq) == 6 and all(len(r) == 6 for r in sq), sq
     return sq
 
 
-@check("the Kamea of the Sun: 1 to 36 once each; every row, column and diagonal 111; the whole 666", "VII, p. 190")
+@check("the Kamea of the Sun: 1 to 36 once each; every row, column and diagonal 111; the whole 666", "VII, pp. 199-200")
 def _(note):
     sq = kamea()
     flat = [x for r in sq for x in r]
@@ -316,7 +335,7 @@ def _(note):
     note(f"{len(lines)} lines, each 111")
 
 
-@check("its 18 pairs summing to 37: the 12 diagonal numbers face theirs across the centre, the other 24 across a midline", "VII, p. 190")
+@check("its 18 pairs summing to 37: the 12 diagonal numbers face theirs across the centre, the other 24 across a midline", "VII, pp. 199-200")
 def _(note):
     sq = kamea()
     pos = {sq[i][j]: (i, j) for i in range(6) for j in range(6)}
@@ -365,7 +384,7 @@ def rose_symmetry(k1, k2):
     return best
 
 
-@check("twelve odd stems make 66 pairs; 58 share no factor; 8 share one: 3·9, 3·15, 3·21, 5·15, 7·21, 9·15, 9·21, 15·21", "VIII, p. 191")
+@check("twelve odd stems make 66 pairs; 58 share no factor; 8 share one: 3·9, 3·15, 3·21, 5·15, 7·21, 9·15, 9·21, 15·21", "VIII, p. 200")
 def _(note):
     assert len(STEMS) == 12 and STEMS[-1] == 23
     pairs = list(itertools.combinations(STEMS, 2))
@@ -375,7 +394,7 @@ def _(note):
     assert len(pairs) - len(sharing) == 58
 
 
-@check("a rose cos(kθ) with odd k has k petals' symmetry; a compound's rotational order is the gcd of its orders", "VIII, p. 191")
+@check("a rose cos(kθ) with odd k has k petals' symmetry; a compound's rotational order is the gcd of its orders", "VIII, p. 200")
 def _(note):
     for k in (3, 5, 7):
         assert rose_symmetry(k, k) == k
@@ -476,7 +495,7 @@ def coxeter_rings():
     return roots, order, rings
 
 
-@check("E8: 240 roots in eight dimensions, each of squared length 2", "IX, p. 191")
+@check("E8: 240 roots in eight dimensions, each of squared length 2", "IX, p. 201")
 def _(note):
     roots = e8_roots()
     assert len(roots) == len(set(roots)) == 240
@@ -484,7 +503,7 @@ def _(note):
     assert all(len(v) == 8 for v in roots)
 
 
-@check("in the Coxeter plane the 240 roots fall into eight rings of thirty; one ring lies at 0.618 of the outermost", "IX, pp. 191-192")
+@check("in the Coxeter plane the 240 roots fall into eight rings of thirty; one ring lies at 0.618 of the outermost", "IX, p. 201")
 def _(note):
     _, order, rings = coxeter_rings()
     assert order == 30, order                                 # the Coxeter number of E8
@@ -500,50 +519,125 @@ def _(note):
 # What the book says about itself
 # ---------------------------------------------------------------------------
 
-MOVEMENTS = [("I", "◆", "The Teaching"), ("II", "◇", "The Five Scales"), ("III", "", "The Witnesses"),
-             ("IV", "●", "The Tale"), ("V", "●", "The Energy"), ("VI", "", "The Reversal"),
-             ("VII", "◆", "The Practice"), ("VIII", "", "The Ledger"), ("IX", "", "The Song")]
+MOVEMENTS = ["The Teaching", "The Mechanism", "The Five Scales", "The Witnesses", "The Tale",
+             "The Secret", "The Practice", "The Reversal", "The Ledger", "The Song"]
+HEADING = re.compile(r"^## (I|II|III|IV|V|VI|VII|VIII|IX|X) · (?:([◆●◇○∎]) )?(.+)$", re.M)
 
 
-@check("26 chapters; 240 teachings numbered straight through, 1 to 240", "How to Carry This Book, p. 10; Colophon, p. 216")
+@check("26 chapters, each with one Law and at most six Teachings, numbered by chapter (8.1, 8.2 …)", "How to Carry This Book, pp. 8-9")
 def _(note):
     chs = chapters()
     assert [n for n, _, _ in chs] == list(range(1, 27)), [n for n, _, _ in chs]
-    numbers = []
+    total = 0
     for n, path, text in chs:
-        teaching = section(text, r"I · ◆ The Teaching")
-        numbers += [int(x) for x in re.findall(r"^(\d+)\. ", teaching, re.M)]
-    assert numbers == list(range(1, 241)), numbers[:5]
-    note("240 teachings in order")
+        assert len(re.findall(r"\*\*THE LAW\*\* · ", text)) == 1, path
+        nums = re.findall(r"^\*\*(\d+)\.(\d+)\*\* ", section(text, r"I · ◆ The Teaching"), re.M)
+        assert nums and all(int(c) == n for c, _ in nums), (path, nums)
+        assert [int(k) for _, k in nums] == list(range(1, len(nums) + 1)) and len(nums) <= 6, (path, nums)
+        total += len(nums)
+    note(f"26 Laws and {total} Teachings")
 
 
-@check("every chapter moves in the same nine steps, in the same order", "How to Carry This Book, p. 10; VI, p. 189")
+@check("every chapter moves in the same ten steps, in the same order", "How to Carry This Book, p. 9")
 def _(note):
     for n, path, text in chapters():
-        got = re.findall(r"^## (I|II|III|IV|V|VI|VII|VIII|IX) · (?:([◆●◇]) )?(.+)$", text, re.M)
-        want = [(r, "", name) for r, _, name in MOVEMENTS]
-        assert [(r, "", nm) for r, _, nm in got] == want, (path, got)
+        assert [m.group(3) for m in HEADING.finditer(text)] == MOVEMENTS, path
 
 
-@check("in every chapter the Teaching and the Practice are commitments ◆, the Five Scales analogies ◇, the Tale and the Energy evidence ●", "How to Carry This Book, p. 9")
+@check("the marks on the steps: the Teaching ◆, the Mechanism ●, the Five Scales ◇, the Secret ○; a Tale is ● or, for a parable, ◇", "How to Carry This Book, p. 8; Errata of the Evolution")
+def _(note):
+    parables = []
+    for n, path, text in chapters():
+        marks = {m.group(3): m.group(2) or "" for m in HEADING.finditer(text)}
+        assert (marks["The Teaching"], marks["The Mechanism"], marks["The Five Scales"], marks["The Secret"]) == \
+            ("◆", "●", "◇", "○"), (path, marks)
+        assert marks["The Tale"] in ("●", "◇"), (path, marks["The Tale"])
+        if marks["The Tale"] == "◇":
+            parables.append(n)
+    note(f"Tales marked ◇ as parable or myth: chapters {parables}")
+
+
+@check("every finding marked ● in a chapter carries a grade, A, B or C", "How to Carry This Book, p. 8")
+def _(note):
+    count = 0
+    for n, path, text in chapters():
+        for line in text.splitlines():
+            if line.startswith("#"):
+                continue                                    # the step headings carry the mark alone
+            for m in re.finditer(r"●", line):
+                count += 1
+                assert re.match(r"●\*?\)?\s*\*?([ABC])\b", line[m.start():]), (path, line[m.start():m.start() + 40])
+    note(f"{count} graded findings")
+
+
+@check("every chapter: six scales (cell to cosmos, and where it breaks), a Practice with a dose, a grade and a test, four ledger questions", "How to Carry This Book, p. 9")
 def _(note):
     for n, path, text in chapters():
-        got = re.findall(r"^## (I|II|III|IV|V|VI|VII|VIII|IX) · (?:([◆●◇]) )?(.+)$", text, re.M)
-        assert [(r, m, nm) for r, m, nm in got] == MOVEMENTS, (path, got)
-
-
-@check("every chapter: five scales (cell to cosmos), a daily and a weekly practice, four ledger questions (peace, love, unity, respect)", "How to Carry This Book, p. 10")
-def _(note):
-    for n, path, text in chapters():
-        scales = [r[0] for r in table(section(text, r"II · ◇ The Five Scales")) if r[0]]
-        practice = [r[0] for r in table(section(text, r"VII · ◆ The Practice")) if r[0]]
-        ledger = [r[0] for r in table(section(text, r"VIII · The Ledger")) if r[0]]
-        assert scales == ["CELL", "SELF", "BOND", "COMMUNITY", "COSMOS"], (path, scales)
-        assert practice == ["DAILY", "WEEKLY"], (path, practice)
+        scales = [r[0] for r in table(section(text, r"III · ◇ The Five Scales")) if r[0]]
+        practice = [r[0] for r in table(section(text, r"VII · The Practice")) if r[0]]
+        ledger = [r[0] for r in table(section(text, r"IX · The Ledger")) if r[0]]
+        assert scales == ["CELL", "SELF", "BOND", "COMMUNITY", "COSMOS", "WHERE IT BREAKS"], (path, scales)
+        assert practice == ["DAILY", "DOSE", "GRADE", "HOW YOU WILL KNOW", "WEEKLY"], (path, practice)
         assert ledger == ["PEACE", "LOVE", "UNITY", "RESPECT"], (path, ledger)
 
 
-@check("the monthly reading cycle: 31 days, every chapter on its own day", "The Monthly Reading Cycle, p. 207")
+@check("every Practice is an if-then plan", "How to Carry This Book, p. 9")
+def _(note):
+    for n, path, text in chapters():
+        daily = next(r[1] for r in table(section(text, r"VII · The Practice")) if r[0] == "DAILY")
+        assert re.search(r"\bIf\b", daily) and re.search(r"\bthen\b", daily), (path, daily[:80])
+
+
+@check("every Tale names its source", "Errata of the Evolution")
+def _(note):
+    for n, path, text in chapters():
+        assert "Source" in section(text, r"V · [●◇] The Tale"), path
+
+
+@check("a crisis line where the book touches despair: the Index of Situations and chapters 1, 21 and 25", "Index of Situations, p. 222; audit, problem 1")
+def _(note):
+    assert "988" in read("7-at-the-back/04-index-of-situations.md")
+    found = [n for n, path, text in chapters() if "988" in text]
+    assert {1, 21, 25} <= set(found), found
+    note(f"chapters that give the line: {found}")
+
+
+@check("every citation [Author Year] in the book is listed in Sources, with a grade and a link", "Sources, pp. 224-244")
+def _(note):
+    src = read("7-at-the-back/05-sources.md")
+    entries = re.findall(r"^- \*\*(.+?)\*\* · (.*)$", src, re.M)
+    keys = {k for k, _ in entries}
+    assert len(entries) == len(keys) == 268, len(entries)
+    assert all("Grade" in body and "](http" in body for _, body in entries)
+    cites = 0
+    for path in book_files():
+        if path.endswith("05-sources.md"):
+            continue
+        text = read(path).replace("\\[", "[").replace("\\]", "]")
+        for m in re.finditer(r"\[((?:[A-Z]|von |van |de )[^\[\]]*?\d{4}[a-z]?(?:; [^\[\]]*?\d{4}[a-z]?)*)\]", text):
+            for c in m.group(1).split("; "):
+                cites += 1
+                assert c.strip() in keys, (path, c)
+    note(f"{cites} citations, all listed; 268 sources")
+
+
+@check("no two Teachings repeat each other", "Errata of the Evolution; audit, The mathematics")
+def _(note):
+    teach = {}
+    for n, path, text in chapters():
+        for num, body in re.findall(r"^\*\*(\d+\.\d+)\*\* (.+)$", section(text, r"I · ◆ The Teaching"), re.M):
+            teach[num] = set(re.findall(r"[a-z]+", body.lower()))
+    pairs = sorted(((len(teach[a] & teach[b]) / min(len(teach[a]), len(teach[b])), a, b)
+                    for a, b in itertools.combinations(teach, 2)), reverse=True)
+    repeats = {(a, b) for share, a, b in pairs if share >= 0.75}
+    assert repeats <= KNOWN["duplicate teachings"], repeats - KNOWN["duplicate teachings"]
+    for a, b in sorted(repeats):
+        note.open(f"teaching {b} repeats words of teaching {a} (see edition/corrections.md)")
+    rest = next(p for p in pairs if (p[1], p[2]) not in repeats)
+    note(f"{len(teach)} teachings; apart from those, the most similar pair ({rest[1]}, {rest[2]}) shares {rest[0]:.0%}")
+
+
+@check("the monthly reading cycle: 31 days, every chapter on its own day", "The Monthly Reading Cycle, p. 219")
 def _(note):
     text = read("7-at-the-back/02-the-monthly-reading-cycle.md")
     days = re.findall(r"^(\d+)\. (.+)$", text, re.M)
@@ -553,10 +647,10 @@ def _(note):
         m = re.match(r"(\d+) · ", line)
         if m:
             chapter_days[int(m.group(1))] = int(d)
-    assert chapter_days == {c: c + 3 for c in range(1, 27)}, chapter_days
+    assert chapter_days == {c: c + 1 for c in range(1, 27)}, chapter_days
 
 
-@check("the Index of Situations points only at chapters that exist, and its links reach them", "Index of Situations, pp. 211-212")
+@check("the Index of Situations points only at chapters that exist, and its links reach them", "Index of Situations, pp. 222-223")
 def _(note):
     text = read("7-at-the-back/04-index-of-situations.md")
     links = re.findall(r"\[(\d+)\]\(([^)]+)\)", text)
@@ -568,31 +662,37 @@ def _(note):
     note(f"{len(links)} references")
 
 
-@check("the Ninety-Day Trial's stages cover days 1 to 90 without a gap, with one pause week of seven days", "The Ninety-Day Trial, pp. 205-206")
+@check("the Trial's rule passes by chance about one time in twenty (all 720 orders of six weeks)", "The Ninety-Day Trial, p. 217")
 def _(note):
     text = read("7-at-the-back/01-the-ninety-day-trial.md")
-    spans = [(int(a), int(b)) for a, b in re.findall(r"DAYS (\d+)–(\d+)", text)]
-    assert spans == [(1, 30), (31, 37), (38, 90)], spans
-    assert spans[1][1] - spans[1][0] + 1 == 7
-    grid = [int(x) for x in re.findall(r"\| (\d+) (?=\|)", section(text, r"Ninety Days, Marked"))]
-    assert grid == list(range(1, 91)), grid[:12]
+    assert "one time in twenty" in text and "weeks 11 to 13" in text
+    # three baseline weeks, then the last three weeks: the rule passes when each of
+    # the last three is better than every baseline week. With no real change, all
+    # orders of the six weekly totals are equally likely.
+    passes = sum(1 for order in itertools.permutations(range(6)) if min(order[3:]) > max(order[:3]))
+    assert F(passes, 720) == F(1, 20), passes
+    note(f"{passes} of 720 orders pass: exactly 1 in 20")
 
 
-@check("twelve predictions, numbered 1 to 12", "How This Book Could Be Wrong, pp. 200-201")
+@check("the Trial's chart runs from the three baseline weeks to week 13", "The Ninety-Day Trial, p. 218")
 def _(note):
-    text = section(read("6-the-summit/02-how-this-book-could-be-wrong.md"), r"Twelve predictions")
-    assert [int(x) for x in re.findall(r"^(\d+)\. ", text, re.M)] == list(range(1, 13))
+    head = table(section(read("7-at-the-back/01-the-ninety-day-trial.md"), r"The chart"))[0]
+    assert head[1:] == [str(w).replace("-", "−") for w in range(-2, 14)], head
+
+
+@check("thirteen predictions, numbered 1 to 13, the last the central one", "How This Book Could Be Wrong, pp. 211-212")
+def _(note):
+    text = section(read("6-the-summit/04-how-this-book-could-be-wrong.md"), r"Thirteen predictions")
+    items = re.findall(r"^(\d+)\. (.*)$", text, re.M)
+    assert [int(n) for n, _ in items] == list(range(1, 14))
+    assert items[-1][1].startswith("**The central prediction.**")
 
 
 # ---------------------------------------------------------------------------
-# The audit of December 2026 (edition/audit-2026-12-02.md)
-#
-# These checks reproduce the audit's findings about the mathematics. They pass
-# when the audit's finding holds: each one records a limit of the printed
-# claim, not an error in the arithmetic.
+# The Geometry of Form, as corrected after the audit (edition/audit-2026-12-02.md)
 # ---------------------------------------------------------------------------
 
-@check("no associative six-by-six magic square exists (proof by parity)", "VII, p. 190; audit, The mathematics")
+@check("no six-by-six magic square can place every pair across the centre (proof by parity)", "VII, p. 200")
 def _(note):
     # Suppose every pair summing to 37 sat directly across the centre. Write
     # c = 2·(top-half entry) − 37: every c is odd. Each of the three top rows sums
@@ -602,17 +702,41 @@ def _(note):
     # total is then 2·(C(0) + C(1) + C(2)) = 0, so C(0) + C(1) + C(2) = 0.
     # But each C(j) is a sum of three odd numbers, hence odd, and three odd
     # numbers never sum to 0. So no such square exists.
-    odd = [2 * k - 37 for k in range(1, 37)]
-    assert all(c % 2 == 1 for c in odd)                         # every c is odd
-    assert all((a + b + c) % 2 == 1 for a in (1, 3) for b in (1, 3) for c in (1, 3))
+    assert all((2 * k - 37) % 2 == 1 for k in range(1, 37))
     assert all((x + y + z) % 2 == 1 for x in (1, -1) for y in (1, -1) for z in (1, -1))
-    # and the Kamea itself is not associative
     sq = kamea()
     assert any(sq[i][j] + sq[5 - i][5 - j] != 37 for i in range(6) for j in range(6))
     note("three odd column sums cannot add to zero")
 
 
-@check("ternary is cheaper than binary for only 362 of the numbers 1 to 999 (36%)", "II, p. 186; audit, The mathematics")
+@check("no strategy does better than tit-for-tat above 2/3, but always-cooperate earns the same and drifts in", "V, p. 198")
+def _(note):
+    for w in (0.7, 0.9):
+        assert close(play(lambda m, t: "C", tit_for_tat, w), play(tit_for_tat, tit_for_tat, w), 1e-9)
+    text = section(FORM_TEXT(), r"V\. Why Earned Power")
+    assert "drift in" in text
+
+
+@check("once always-cooperators pass a quarter of the community (at w = 2/3), always-defect out-earns tit-for-tat", "V, p. 198")
+def _(note):
+    def edge(w):
+        one = 1 / (1 - w)
+        a, b = 5 + w * one, 5 * one              # always-defect against TFT, against ALLC
+        return (3 * one - a) / (b - a)           # the ALLC share where ALLD draws level with TFT
+    assert edge(F(2, 3)) == F(1, 4)
+    assert edge(F(3, 4)) == F(1, 3) and edge(F(9, 10)) == F(4, 9)
+    assert "a quarter of the community (at *w* = 2/3)" in section(FORM_TEXT(), r"V\. Why Earned Power")
+    note("1/4 at w = 2/3; the share grows with w: 1/3 at 3/4, 4/9 at 9/10")
+
+
+@check("a rose compound keeps the order its stems share and never gains more", "VIII, p. 200")
+def _(note):
+    for a, b in itertools.combinations(STEMS, 2):
+        assert rose_symmetry(a, b) == math.gcd(a, b), (a, b)
+    note("66 of 66 pairs")
+
+
+@check("ternary is cheaper than binary for 362 of the numbers 1 to 999: the 5% saving is for large numbers", "II, p. 197; audit, The mathematics")
 def _(note):
     def digits(n, b):
         d = 0
@@ -622,70 +746,24 @@ def _(note):
         return d
     cheaper = sum(3 * digits(n, 3) < 2 * digits(n, 2) for n in range(1, 1000))
     assert cheaper == 362, cheaper
-    note(f"{cheaper} of 999 ({cheaper / 999:.1%}); the 5.36% saving holds only on average for large numbers")
-
-
-@check("“no strategy can invade” overstates: always-cooperate earns exactly what tit-for-tat earns", "V, p. 188; audit, The mathematics")
-def _(note):
-    for w in (F(2, 3), F(3, 4), F(9, 10)):
-        assert F(3) / (1 - w) == F(3) / (1 - w)                # TFT vs TFT = ALLC vs TFT
-        assert close(play(alternator, tit_for_tat, float(w)), 5 / (1 - float(w) ** 2), 1e-6)
-    for w in (0.7, 0.9):
-        assert close(play(lambda m, t: "C", tit_for_tat, w), play(tit_for_tat, tit_for_tat, w), 1e-9)
-    note("a cooperator who never retaliates drifts in at no cost")
-
-
-@check("once always-cooperators pass 1/4 of the group (at w = 2/3), always-defect out-earns tit-for-tat", "V, p. 188; audit, The mathematics")
-def _(note):
-    def edge(w):
-        one = 1 / (1 - w)
-        a, b = 5 + w * one, 5 * one              # always-defect against TFT, against ALLC
-        return (3 * one - a) / (b - a)           # the ALLC share where ALLD draws level with TFT
-    assert edge(F(2, 3)) == F(1, 4)
-    assert edge(F(3, 4)) == F(1, 3) and edge(F(9, 10)) == F(4, 9)
-    note("the share is 1/4 at w = 2/3, 1/3 at w = 3/4, 4/9 at w = 9/10")
-
-
-@check("the “Law of the Third”: a compound keeps the symmetry its stems share and never gains more", "VIII, p. 191; audit, The mathematics")
-def _(note):
-    gained = []
-    for a, b in itertools.combinations(STEMS, 2):
-        order = rose_symmetry(a, b)
-        assert order == math.gcd(a, b), (a, b, order)
-        if order > math.gcd(a, b):
-            gained.append((a, b))
-    assert not gained
-    note("66 of 66 pairs: rotational order = gcd; none exceeds it")
-
-
-@check("the nine-step template is a common form, not an isomorphism: teachings per chapter vary from 9 to 15", "VI, p. 189; audit, The mathematics")
-def _(note):
-    counts = []
-    for n, path, text in chapters():
-        counts.append(len(re.findall(r"^\d+\. ", section(text, r"I · ◆ The Teaching"), re.M)))
-    assert (min(counts), max(counts)) == (9, 15), counts
-    assert counts[21] == 15                                       # chapter 22
-    note(f"teachings per chapter: {min(counts)} to {max(counts)}; chapter 22 holds 15")
-
-
-@check("two pairs of teachings nearly repeat each other: 162 and 195, 179 and 201", "audit, The mathematics")
-def _(note):
-    teach = {}
-    for n, path, text in chapters():
-        for num, body in re.findall(r"^(\d+)\. (.+)$", section(text, r"I · ◆ The Teaching"), re.M):
-            teach[int(num)] = set(re.findall(r"[a-z]+", re.sub(r"[*\\]", "", body.lower())))
-
-    def overlap(a, b):
-        return len(teach[a] & teach[b]) / min(len(teach[a]), len(teach[b]))
-    assert overlap(162, 195) > 0.9 and overlap(179, 201) > 0.6
-    note(f"shared words: 162/195 {overlap(162, 195):.0%}, 179/201 {overlap(179, 201):.0%}")
+    assert "for large numbers" in section(FORM_TEXT(), r"II\. The Trit")
+    note(f"{cheaper} of 999 ({cheaper / 999:.1%})")
 
 
 NOT_RUN = [
     ("the habit curve: median 66 days, range 18 to 254, among 39 participants",
-     "X, p. 192",
+     "X, p. 201",
      "a measurement reported by Lally et al. (2010); there is nothing to recompute"),
 ]
+
+
+def book_files():
+    out = []
+    for d, _, files in os.walk(BOOK):
+        for f in files:
+            if f.endswith(".md"):
+                out.append(os.path.relpath(os.path.join(d, f), BOOK))
+    return sorted(out)
 
 
 def main(argv=None):
@@ -694,7 +772,7 @@ def main(argv=None):
     ap.add_argument("-k", dest="pattern", default="", help="run only the checks whose name contains this")
     args = ap.parse_args(argv)
 
-    passed = failed = 0
+    passed = failed = opened = 0
     for name, where, fn in CHECKS:
         if args.pattern and args.pattern.lower() not in name.lower():
             continue
@@ -707,6 +785,12 @@ def main(argv=None):
             if exc.args:
                 print(f"        {str(exc.args)[:400]}")
             continue
+        if note.opened:
+            opened += 1
+            print(f"  open  {name}   [{where}]")
+            for line in note.opened:
+                print(f"        {line}")
+            continue
         passed += 1
         print(f"  pass  {name}   [{where}]")
         if args.verbose:
@@ -716,7 +800,9 @@ def main(argv=None):
         for name, where, why in NOT_RUN:
             print(f"  ----  {name}   [{where}]\n        not run: {why}")
     print()
-    print(f"{passed} passed, {failed} failed" + ("" if args.pattern else f", {len(NOT_RUN)} not run"))
+    print(f"{passed} passed, {opened} open, {failed} failed" + ("" if args.pattern else f", {len(NOT_RUN)} not run"))
+    if opened:
+        print("Open: errors already found in the edition and listed for the next one (edition/corrections.md).")
     return 1 if failed else 0
 
 

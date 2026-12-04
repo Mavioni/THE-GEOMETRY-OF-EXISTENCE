@@ -2,40 +2,56 @@
 
 # 11 · The Last Freedom
 
-*Freedom and Choice* &nbsp;·&nbsp; [Read the chapter](../book/2-the-light/11-the-last-freedom.md) <sub>(pp. 85–90)</sub>
+*Freedom and Choice* &nbsp;·&nbsp; [Read the chapter](../book/2-the-light/11-the-last-freedom.md) <sub>(pp. 86–91)</sub>
 
-> **RESPECT** · *Am I choosing, or am I being chosen?*
+> **THE LAW** · *Find the part of the moment that is yours, and choose it on purpose.*
 
 ## The Practice
 
-**Daily.** Each day, make one decision you have been putting off.
+*One practice at a time: choose one, keep it until it runs without effort, then add the next.* (How to Carry This Book)
 
-| Mon | Tue | Wed | Thu | Fri | Sat | Sun |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+**Daily.** If a decision has waited a week, then I write one line: the next physical action and the date I will take it; or, if I am holding on purpose, what I am waiting to learn and the date I will look again.
 
-**Weekly.** Each week, name one place where you have let circumstance choose for you, and take back one small piece of it.
+**Dose.** One line per stalled decision, about two minutes. No more than one new line a day.
 
-> This week: 
->
-> &nbsp;
+**Grade.** ● B for specific plans that release unfinished goals, and for if-then plans in general (see chapter 23); ● C for this exact routine.
+
+**How you will know.** Keep one short list of open decisions. Each week, count how many carry a date, and how many dated ones were acted on by their date. If the undated part of the list shrinks, it is working.
+
+Tick each day you did it:
+
+| | Mon | Tue | Wed | Thu | Fri | Sat | Sun |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| Week 1 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+| Week 2 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+| Week 3 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+| Week 4 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+
+**Weekly.** Name one place where circumstance has been choosing for you, and take back one small piece of it.
+
+| Week | My answer |
+|---|---|
+| 1 | |
+| 2 | |
+| 3 | |
+| 4 | |
 
 ## The Ledger
 
-Four questions, one for each word of the creed.
+Four questions, one for each word of the creed, each ending in a next step.
 
-| | Question | My answer |
+| | Question and next step | My answer |
 |---|---|---|
-| **Peace** | Did I make peace with a choice I had already made? | |
-| **Love** | Did I let someone else choose freely, even when I wanted to decide for them? | |
-| **Unity** | Did I use my freedom in a way that left others freer? | |
-| **Respect** | Did I own the consequences of my choices without blaming anyone? | |
+| **Peace** | Is there a choice already made that I keep remaking in my head? Write down once why I made it. | |
+| **Love** | Did I let someone else choose freely, even when I wanted to decide for them? Ask what they want. | |
+| **Unity** | Did I use my freedom in a way that left others freer? Open one door for someone. | |
+| **Respect** | Did I own my part of a consequence, and name others’ parts honestly? Say it plainly, once. | |
 
 ## Where it stops working
 
-*The Reversal, the place where the teaching stops working:*
+*The Reversal: where the teaching stops working, and when to seek help this book cannot give.*
 
-> Not every constraint is a failure of will. Poverty, illness, injustice and other people’s choices are real limits, and telling a suffering person that everything is a choice can be cruel. Freedom of attitude is real; it is no substitute for freedom from oppression. Fight for both.
+> Not every constraint is a failure of will. Poverty, illness, injustice and other people’s choices are real limits, and telling a suffering person that everything is a choice can be cruel. Primo Levi, who survived Auschwitz, warned that survivors are not the true witnesses: those who reached the bottom did not come back to tell it. Freedom of attitude is real; it is no substitute for freedom from oppression. Fight for both. And when even attitude feels out of reach for weeks, that is not a moral failure; it may be depression, which is common and treatable, so see a doctor. If you are thinking about ending your life, or are in danger now, contact emergency services or a crisis line today; in the United States, call or text 988.
 
 ## To carry
 

@@ -4,7 +4,7 @@
     python3 tools/build_pages.py
 
 Reads   book/manifest.json   (written by extract.py)
-Writes  book/README.md       the contents, with every part and chapter
+Writes  book/README.md       the contents, with every part, chapter and Law
         art/README.md        the gallery: paintings, plates and figures
         workbook/*.md        a practice sheet for every chapter, the
                              Ninety-Day Trial and the Respect Ledger
@@ -16,10 +16,6 @@ import json
 import os
 import re
 import shutil
-import sys
-
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import book as B  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -29,7 +25,7 @@ def rel(src: str, dst: str) -> str:
 
 
 def pages(u) -> str:
-    a, b = u["pages"]
+    a, b = u["pages"][0], u["pages"][-1]
     return f"p. {a}" if a == b else f"pp. {a}–{b}"
 
 
@@ -45,61 +41,53 @@ def write(path: str, text: str):
         f.write(text)
 
 
-def painting_title(m, part) -> str:
-    """The line under a Book's name on its painting: 'Existence', 'Consciousness' …"""
-    if not part["plate"]:
-        return ""
-    words = m["paintings"][str(part["plate"])]["words"]
-    rest = words.replace(part["kicker"].upper(), "", 1).replace(part["name"], "", 1)
-    return re.sub(r"\s+", " ", rest).strip()
+def unit(m, title):
+    return next(u for u in m["units"] if u["title"] == title)
 
 
 # ---------------------------------------------------------------------------
-# book/README.md — the contents
+# book/README.md: the contents
 # ---------------------------------------------------------------------------
 
 def contents(m):
     src = "book/README.md"
     units = m["units"]
     out = [
-        f'<p align="center"><img src="{rel(src, m["paintings"]["1"]["path"])}" alt="The cover of The Geometry of Everything" width="240"></p>',
+        f'<p align="center"><img src="{rel(src, m["paintings"]["cover"])}" alt="The cover of The Geometry of Everything" width="240"></p>',
         '<h1 align="center">Contents</h1>',
         f'<p align="center"><i>{m["title"]} · {m["subtitle"]}</i><br>{m["author"]} · {m["edition"]}</p>',
         "",
         "> **New here?** Begin with [How to Carry This Book](0-opening/01-how-to-carry-this-book.md). "
         "Every page ends with a link to the next one, so you can read straight through. "
+        "Each chapter opens with one **Law**, a single sentence to learn by heart; they are listed below. "
         "To look something up by what is happening in your life, use the "
         "[Index of Situations](7-at-the-back/04-index-of-situations.md).",
         "",
     ]
     for part in m["parts"]:
         mine = [u for u in units if u["part"] == part["n"]]
-        sub = painting_title(m, part)
         heading = part["name"] if part["n"] in (0, 7) else f"{part['kicker']} · {part['name']}"
-        out.append(f"## {heading}" + (f" &nbsp;<sub>*{sub}*</sub>" if sub else ""))
-        out.append("")
+        out += [f"## {heading}", ""]
         opener = next((u for u in mine if u["kind"] == "opener"), None)
-        if part["plate"]:
-            img = m["paintings"][str(part["plate"])]["path"]
-            link = rel(src, opener["path"]) if opener else ""
-            out.append(f'<a href="{link}"><img src="{rel(src, img)}" alt="{part["kicker"]}: {part["name"]}" width="110" align="left"></a>')
-            out.append("")
+        if part["painting"]:
+            img = m["paintings"][part["painting"]]
+            out += [f'<a href="{rel(src, opener["path"])}"><img src="{rel(src, img)}" '
+                    f'alt="{part["kicker"]}: {part["name"]}" width="110" align="left"></a>', ""]
         if opener and opener.get("intro"):
-            out.append(f"*{opener['intro']}*")
-            out.append("")
+            out += [f"*{opener['intro']}*", ""]
         for u in mine:
             if u["kind"] == "opener":
                 continue
             link = rel(src, u["path"])
             if u["kind"] == "chapter":
-                sub_ = f" · *{u['subtitle']}*" if u.get("subtitle") else ""
-                out.append(f"{u['number']}. [{u['title']}]({link}){sub_} <sub>{pages(u)}</sub>")
+                sub = f" · *{u['subtitle']}*" if u.get("subtitle") else ""
+                out.append(f"{u['number']}. [{u['title']}]({link}){sub} <sub>{pages(u)}</sub>  ")
+                out.append(f"   <sub>THE LAW</sub> {u.get('law', '')}")
             else:
                 out.append(f"- [{u['title']}]({link}) <sub>{pages(u)}</sub>")
         out.append("")
-        if part["plate"]:
-            out.append('<br clear="left">')
-            out.append("")
+        if part["painting"]:
+            out += ['<br clear="left">', ""]
     out += [
         "---",
         "",
@@ -112,73 +100,68 @@ def contents(m):
 
 
 # ---------------------------------------------------------------------------
-# art/README.md — the gallery
+# art/README.md: the gallery
 # ---------------------------------------------------------------------------
+
+def grid(cells, cols=3):
+    out = ["| " + " | ".join([""] * cols) + " |", "|" + ":---:|" * cols]
+    for i in range(0, len(cells), cols):
+        row = cells[i:i + cols] + [""] * (cols - len(cells[i:i + cols]))
+        out.append("| " + " | ".join(row) + " |")
+    return out
+
 
 def gallery(m):
     src = "art/README.md"
-    units = m["units"]
     p = m["paintings"]
     out = [
         "# The Gallery",
         "",
-        "Every picture in the book, in reading order. The paintings open the book and each of its "
-        "five Books and the Summit. The plates open the chapters, and the figures illustrate the "
-        "opening pages and the mathematics of the Summit. Select any picture to see it full size.",
-        "",
-        "> *The chapter plates are computed from the laws they name.* "
-        "(Sources and Translations, p. 215)",
+        "Every picture in the book, in reading order. The paintings open the book, each of its five "
+        "Books and the Summit; the plates open the chapters; the figures illustrate the Opening and "
+        "the mathematics of the Summit. Select a picture to see it full size, or its title to read "
+        "the page it belongs to.",
         "",
         "## The paintings",
         "",
-        "| | | |",
-        "|:---:|:---:|:---:|",
     ]
-    cells = []
-    order = ["1"] + [str(part["plate"]) for part in m["parts"] if part["plate"]] + [str(m["pages"])]
-    for key in order:
-        pt = p[key]
-        name = os.path.basename(pt["path"])
-        label = {"cover.jpg": "The cover", "back-cover.jpg": "The back cover"}.get(name)
-        if not label:
-            part = next(x for x in m["parts"] if str(x["plate"]) == key)
+    cells = [f'<a href="{rel(src, p["cover"])}"><img src="{rel(src, p["cover"])}" alt="The cover" width="200"></a><br><sub>The cover</sub>']
+    for part in m["parts"]:
+        if part["painting"]:
             label = f"{part['kicker']} · {part['name']}"
-        cells.append(f'<a href="{rel(src, pt["path"])}"><img src="{rel(src, pt["path"])}" '
-                     f'alt="{label}" width="200"></a><br><sub>{label}</sub>')
-    for i in range(0, len(cells), 3):
-        row = cells[i:i + 3] + [""] * (3 - len(cells[i:i + 3]))
-        out.append("| " + " | ".join(row) + " |")
-    out += ["", "## The chapter plates", "", "| | | |", "|:---:|:---:|:---:|"]
+            cells.append(f'<a href="{rel(src, p[part["painting"]])}"><img src="{rel(src, p[part["painting"]])}" '
+                         f'alt="{label}" width="200"></a><br><sub>{label}</sub>')
+    cells.append(f'<a href="{rel(src, p["back-cover"])}"><img src="{rel(src, p["back-cover"])}" alt="The back cover" width="200"></a><br><sub>The back cover</sub>')
+    out += grid(cells) + ["", "## The chapter plates", ""]
     cells = []
-    for u in units:
-        if u["kind"] != "chapter":
-            continue
-        img = u["plate"]
-        cap = u.get("plate_caption", "")
-        cells.append(f'<a href="{rel(src, u["path"])}"><img src="{rel(src, img)}" alt="{cap}" width="200"></a>'
-                     f'<br><sub><b>{u["number"]} · {u["title"]}</b><br><i>{cap}</i></sub>')
-    for i in range(0, len(cells), 3):
-        row = cells[i:i + 3] + [""] * (3 - len(cells[i:i + 3]))
-        out.append("| " + " | ".join(row) + " |")
-    out += ["", "## The figures", ""]
-    for u in units:
-        figs = [f for f in u.get("figures", []) if "/figures/" in f["path"]]
-        for f in figs:
-            cap = f["caption"] or "(no caption in the book)"
-            out.append(f'<a href="{rel(src, u["path"])}"><img src="{rel(src, f["path"])}" alt="{f["caption"]}" width="260" align="left"></a>')
-            out.append("")
-            out.append(f"**[{u['title']}]({rel(src, u['path'])})** <sub>{pages(u)}</sub>  ")
-            out.append(f"*{esc(cap)}*")
-            out.append("")
-            out.append('<br clear="left">')
-            out.append("")
+    for u in m["units"]:
+        if u["kind"] == "chapter":
+            cells.append(f'<a href="{rel(src, u["plate"])}"><img src="{rel(src, u["plate"])}" '
+                         f'alt="The plate of chapter {u["number"]}, {u["title"]}" width="200"></a>'
+                         f'<br><sub><a href="{rel(src, u["path"])}"><b>{u["number"]} · {u["title"]}</b></a>'
+                         f'<br><i>{u.get("subtitle", "")}</i></sub>')
+    out += grid(cells) + ["", "## The figures", ""]
+    seen = set()
+    for u in m["units"]:
+        for f in u.get("figures", []):
+            if "/figures/" not in f["path"] or f["path"] in seen:
+                continue
+            seen.add(f["path"])
+            cap = f["caption"] or "(printed without a caption)"
+            out += [f'<a href="{rel(src, f["path"])}"><img src="{rel(src, f["path"])}" alt="{esc(f["caption"])}" width="240" align="left"></a>',
+                    "",
+                    f"**[{u['title']}]({rel(src, u['path'])})** <sub>{pages(u)}</sub>  ",
+                    f"*{esc(cap)}*",
+                    "",
+                    '<br clear="left">',
+                    ""]
     out += ["---", "", '<p align="center"><a href="../README.md">Home</a> &nbsp;·&nbsp; '
             '<a href="../book/README.md">Contents</a></p>']
     write(src, "\n".join(out))
 
 
 # ---------------------------------------------------------------------------
-# workbook/ — practice sheets
+# workbook/: practice sheets
 # ---------------------------------------------------------------------------
 
 DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
@@ -187,6 +170,8 @@ DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 def sheet(m, u, prev_u, next_u):
     src = f"workbook/{os.path.basename(u['path'])}"
     part = m["parts"][u["part"]]
+    # a sheet to write on: where the edition lost its blanks, print them (edition/corrections.md, 2)
+    practice = {k: re.sub(r"(\w) ([,.])(?=\s|$)", r"\1 \\_\\_\\_\\_\\_\2", v) for k, v in u.get("practice", [])}
     out = [
         f"<sub>WORKBOOK · {part['kicker'].upper()} · {part['name'].upper()}</sub>",
         "",
@@ -194,26 +179,31 @@ def sheet(m, u, prev_u, next_u):
         "",
         f"*{u.get('subtitle', '')}* &nbsp;·&nbsp; [Read the chapter]({rel(src, u['path'])}) <sub>({pages(u)})</sub>",
         "",
+        f"> **THE LAW** · *{u.get('law', '')}*",
+        "",
+        "## The Practice",
+        "",
+        "*One practice at a time: choose one, keep it until it runs without effort, then add the next.* "
+        "(How to Carry This Book)",
+        "",
     ]
-    if u.get("creed"):
-        out += [f"> **{u['creed']['word'].upper()}** · *{u['creed']['question']}*", ""]
-    note = B.REPOSITORY_NOTES.get(os.path.basename(u["path"]))
-    if note:
-        note = note.replace("](AUDIT)", f"]({rel(src, B.AUDIT)})")
-        out += [f"> {B.NOTE_HEAD} {note}", ""]
-    out += ["## The Practice", ""]
-    for label, text in u.get("practice", []):
-        out += [f"**{label.title()}.** {text}", ""]
-        if label == "DAILY":
-            out += ["| " + " | ".join(DAYS) + " |", "|" + ":---:|" * 7, "| " + " | ".join(["☐"] * 7) + " |", ""]
-        else:
-            out += ["> This week: ", ">", "> &nbsp;", ""]
-    out += ["## The Ledger", "", "Four questions, one for each word of the creed.", "",
-            "| | Question | My answer |", "|---|---|---|"]
+    for label in ("DAILY", "DOSE", "GRADE", "HOW YOU WILL KNOW"):
+        if label in practice:
+            out += [f"**{label.capitalize()}.** {practice[label]}", ""]
+    out += ["Tick each day you did it:", "",
+            "| | " + " | ".join(DAYS) + " |", "|---|" + ":---:|" * 7]
+    for w in range(1, 5):
+        out.append(f"| Week {w} | " + " | ".join(["☐"] * 7) + " |")
+    out.append("")
+    if "WEEKLY" in practice:
+        out += [f"**Weekly.** {practice['WEEKLY']}", "",
+                "| Week | My answer |", "|---|---|"] + [f"| {w} | |" for w in range(1, 5)] + [""]
+    out += ["## The Ledger", "", "Four questions, one for each word of the creed, each ending in a next step.", "",
+            "| | Question and next step | My answer |", "|---|---|---|"]
     for label, text in u.get("ledger", []):
         out.append(f"| **{label.title()}** | {esc(text)} | |")
     out += ["", "## Where it stops working", "",
-            "*The Reversal, the place where the teaching stops working:*", "",
+            "*The Reversal: where the teaching stops working, and when to seek help this book cannot give.*", "",
             f"> {u.get('reversal', '')}", ""]
     if u.get("song"):
         out += ["## To carry", "", "*The Song:*", "", "<br>\n".join(f"*{line}*" for line in u["song"]), ""]
@@ -229,57 +219,57 @@ def sheet(m, u, prev_u, next_u):
 
 def trial_sheet(m):
     src = "workbook/the-ninety-day-trial.md"
-    trial = next(u for u in m["units"] if u["title"] == "The Ninety-Day Trial")
+    trial = unit(m, "The Ninety-Day Trial")
+    weeks = [str(w).replace("-", "−") for w in range(-2, 14)]
     out = [
         "<sub>WORKBOOK</sub>",
         "",
         "# The Ninety-Day Trial",
         "",
-        f"The book's own test of itself, to run on your own life. The full instructions are in "
-        f"[The Ninety-Day Trial]({rel(src, trial['path'])}) <sub>({pages(trial)})</sub>. This sheet is for keeping score.",
+        "The book's own test of itself: one Practice, three behaviours and a rule written down before "
+        f"you start. The full instructions are in [The Ninety-Day Trial]({rel(src, trial['path'])}) "
+        f"<sub>({pages(trial)})</sub>; this sheet is for keeping score.",
         "",
-        "## My sealed prediction · Day 0",
+        "## Day 0: the card",
         "",
-        "*What I expect to change, and by how much:*",
+        "*Write this before you begin the Practice, then seal it or give it to a friend.*",
         "",
-        "> &nbsp;",
+        "| | |",
+        "|---|---|",
+        "| The one Practice (chapter) | |",
+        "| **Primary** behaviour: the one the Practice should change | |",
+        "| **Control 1**: something you care about that the Practice does not target | |",
+        "| **Control 2** | |",
+        "| How much I expect the primary to change | |",
+        "| How sure I am, from 0 to 100 | |",
+        "| My rater (someone who sees me often) | |",
         "",
-        "## Three behaviours I am counting",
+        "## Weekly totals",
         "",
-        "| | Behaviour | Baseline (days −14 to 0) | Day 30 | Day 37 | Day 90 |",
-        "|---|---|---|---|---|---|",
-        "| 1 | | | | | |",
-        "| 2 | | | | | |",
-        "| 3 | | | | | |",
+        "*Weeks −2 to 0 are the baseline: count, do not change. Add up each behaviour's week every Sunday.*",
         "",
-        "## Ninety days, marked",
-        "",
-        "Mark each day kept. Days 31 to 37 are the pause: stop the practices, keep measuring.",
-        "",
+        "| Week | " + " | ".join(weeks) + " |",
+        "|---|" + "---|" * len(weeks),
     ]
-    def cell(d):
-        return f"*{d} · pause*" if 31 <= d <= 37 else f"☐ {d}"
-    for start in range(1, 91, 10):
-        out.append("| " + " | ".join(cell(d) for d in range(start, start + 10)) + " |")
-        if start == 1:
-            out.append("|" + "---|" * 10)
+    for row in ("Primary", "Control 1", "Control 2", "Rater (primary)"):
+        out.append(f"| {row} | " + " | ".join("" for _ in weeks) + " |")
     out += [
         "",
-        "## Weekly rating from someone who sees you often",
+        "## Day 90: the rule",
         "",
-        "*From 0 to 10: how calm, kind and reliable was I this week?*",
+        "> **The Practice passes if each of your last three weekly totals of the primary behaviour "
+        "(weeks 11 to 13) is better than every one of your three baseline weeks.**",
         "",
-        "| Week | " + " | ".join(str(i) for i in range(1, 14)) + " |",
-        "|---|" + "---|" * 13,
-        "| Rating | " + " | ".join("" for _ in range(13)) + " |",
+        "| | Weeks 11, 12 and 13 each better than every baseline week? |",
+        "|---|---|",
+        "| Primary | ☐ yes &nbsp; ☐ no |",
+        "| Control 1 | ☐ yes &nbsp; ☐ no |",
+        "| Control 2 | ☐ yes &nbsp; ☐ no |",
         "",
-        "## The verdict · Day 90",
-        "",
-        "*Compared with my own starting trend, not just my starting point:*",
-        "",
-        "- What worked:",
-        "- What did not:",
-        "- What I will keep:",
+        "*Primary passes and the controls do not:* the change followed the Practice. "
+        "*All three pass:* something changed, probably not the Practice. "
+        f"*Primary does not pass:* change one thing, or choose another Practice. "
+        f"(The full reading is in [the Trial]({rel(src, trial['path'])}).)",
         "",
         "---",
         "",
@@ -291,25 +281,22 @@ def trial_sheet(m):
 
 def ledger_sheet(m):
     src = "workbook/the-respect-ledger.md"
-    led = next(u for u in m["units"] if u["title"] == "The Respect Ledger")
-    fl = next(u for u in m["units"] if u["title"] == "The Floor and the Ceiling")
+    led = unit(m, "The Respect Ledger")
     out = [
         "<sub>WORKBOOK</sub>",
         "",
         "# The Respect Ledger",
         "",
-        "Three columns, kept weekly and honestly. **Given:** the dignity you extended freely. "
-        "**Earned:** the trust you built by keeping your word. **Spent:** the standing you lost "
-        "through your own lapses. Count care as conduct. Remember the starting balance.",
+        "*Once a week, ten minutes, four columns.* It records your own conduct, never your worth, and "
+        f"is never kept inside your closest bonds. The full page, with its stop rule, is [here]({rel(src, led['path'])}).",
         "",
-        f"<sub>From [The Respect Ledger]({rel(src, led['path'])}) and "
-        f"[The Floor and the Ceiling]({rel(src, fl['path'])}).</sub>",
-        "",
-        "| Week of | Given | Earned | Spent |",
-        "|---|---|---|---|",
+        "| Week of | Given · dignity I extended freely | Kept · promises I kept | Repaired · lapses I owned and mended | Next · one step for the coming week |",
+        "|---|---|---|---|---|",
     ]
-    out += ["| | | | |"] * 13
-    out += ["", "---", "", '<p align="center"><a href="the-ninety-day-trial.md">← The Ninety-Day Trial</a> '
+    out += ["| | | | | |"] * 13
+    out += ["", "**The stop rule.** If keeping the Ledger leaves you more ashamed than clear for two weeks "
+            "running, stop it for a month.", "",
+            "---", "", '<p align="center"><a href="the-ninety-day-trial.md">← The Ninety-Day Trial</a> '
             '&nbsp;·&nbsp; <a href="README.md">Workbook</a></p>']
     write(src, "\n".join(out))
 
@@ -326,8 +313,8 @@ def workbook(m):
     out = [
         "# The Workbook",
         "",
-        "The book asks to be practised, not only read: *“Run the Ninety-Day Trial and judge the book by "
-        "your own life.”* These sheets hold the practical parts of every chapter in one place, with room to write.",
+        "The book asks to be practised, not only read, and **one practice at a time**. These sheets hold "
+        "each chapter's Law, Practice, Ledger and Reversal on one page, with room to write.",
         "",
         "**How to use them.** Open a sheet and print it (in your browser: *File → Print*), or copy it into "
         "your own notes. If you have a GitHub account you can also make your own copy of this whole "
@@ -335,19 +322,19 @@ def workbook(m):
         "",
         "## For the whole book",
         "",
-        "- [The Ninety-Day Trial](the-ninety-day-trial.md): your prediction, the ninety days, the verdict",
-        "- [The Respect Ledger](the-respect-ledger.md): given, earned and spent, week by week",
+        "- [The Ninety-Day Trial](the-ninety-day-trial.md): the card, the weekly totals, the rule",
+        "- [The Respect Ledger](the-respect-ledger.md): given, kept, repaired and next, week by week",
+        "",
+        "## One sheet for each chapter",
         "",
     ]
     for part in m["parts"]:
         mine = [u for u in chs if u["part"] == part["n"]]
-        if not mine:
-            continue
-        out += [f"## {part['kicker']} · {part['name']}", ""]
-        for u in mine:
-            word = u.get("creed", {}).get("word", "")
-            out.append(f"{u['number']}. [{u['title']}]({os.path.basename(u['path'])}) <sub>{word}</sub>")
-        out.append("")
+        if mine:
+            out += [f"### {part['kicker']} · {part['name']}", ""]
+            for u in mine:
+                out.append(f"{u['number']}. [{u['title']}]({os.path.basename(u['path'])}): *{u.get('law', '')}*")
+            out.append("")
     out += ["---", "", '<p align="center"><a href="../README.md">Home</a> &nbsp;·&nbsp; '
             '<a href="../book/README.md">Contents</a></p>']
     write("workbook/README.md", "\n".join(out))
