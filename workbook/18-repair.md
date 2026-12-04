@@ -6,6 +6,8 @@
 
 > **LOVE** · *Who is reaching toward me, and will I take the hand?*
 
+> **A note from this repository, not part of the book.** An [audit of this edition](../edition/audit-2026-12-02.md) found that this chapter's advice to take any reaching hand quickly can be unsafe. Forgiving someone never requires giving them access to you again while they keep causing harm. If you are being hurt at home, in the United States call the National Domestic Violence Hotline at **1-800-799-7233**; anywhere else, see [findahelpline.com](https://findahelpline.com).
+
 ## The Practice
 
 **Daily.** Each day, take any reaching hand quickly, and reach first when you were the one at fault.

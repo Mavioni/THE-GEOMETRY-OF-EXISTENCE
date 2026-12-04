@@ -1,5 +1,7 @@
 # Index of Situations
 
+> **A note from this repository, not part of the book.** If you are thinking about ending your life, or that the world would be better without you, please talk to someone today: in the United States call or text **988**; anywhere else, find a free, confidential line at [findahelpline.com](https://findahelpline.com).
+
 Open the book where life has opened you. Numbers are chapters.
 
 |  |  |

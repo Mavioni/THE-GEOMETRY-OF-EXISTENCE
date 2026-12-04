@@ -4,6 +4,8 @@
 
 *Story, Identity and Integration*
 
+> **A note from this repository, not part of the book.** An [audit of this edition](../../edition/audit-2026-12-02.md) found that this chapter can read as treating the wish to disappear as a normal stage of change. It is not a stage; it is a sign to get help. If you are thinking about ending your life, or that the world would be better without you, please talk to someone today: in the United States call or text **988**; anywhere else, find a free, confidential line at [findahelpline.com](https://findahelpline.com).
+
 <p align="center"><img src="../../art/plates/25-the-author.png" alt="A circle broken at one point, and from the break a spiral that keeps writing outward. Broken does not mean meaningless." width="360"></p>
 
 <p align="center"><sub><i>A circle broken at one point, and from the break a spiral that keeps writing outward. Broken does not mean meaningless.</i></sub></p>

@@ -88,6 +88,8 @@ def dress(h: str) -> str:
     # epigraphs: a quotation followed by its source
     h = re.sub(r"<blockquote>(\s*<p><em>.*?</em></p>\s*<p>— .*?</p>\s*)</blockquote>",
                r'<blockquote class="epigraph">\1</blockquote>', h, flags=re.S)
+    # notes from the repository (not part of the book)
+    h = re.sub(r"<blockquote>(\s*<p><strong>A note from this repository)", r'<blockquote class="repo-note">\1', h)
     # the Reversal
     h = re.sub(r'(id="the-reversal".*?</h2>\s*)<blockquote>', r'\1<blockquote class="reversal">', h, flags=re.S)
     # the Witnesses
@@ -208,6 +210,7 @@ def shell(m, out_rel, title, body, *, part=0, description="", prev=None, nxt=Non
 <p><i>{m['title']}</i> · {m['subtitle']} · {m['author']} · {m['edition']}</p>
 <p><a href="{r(m['pdf'])}">Download the PDF</a> · <a href="https://github.com/Mavioni/THE-GEOMETRY-OF-EXISTENCE">The book on GitHub</a> ·
 Licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
+<p class="crisis">If you are in crisis, please reach out now: call or text <b>988</b> in the United States, or find a free line anywhere at <a href="https://findahelpline.com">findahelpline.com</a>.</p>
 </footer>
 </body>
 </html>
@@ -372,6 +375,9 @@ def main():
                 re.sub(r"^# ", "", next(line for line in read(f"workbook/{f}").splitlines() if line.startswith("# ")))
             simple_page(m, f"workbook/{f}", html_path(f"workbook/{f}"), title, current="Workbook", keep_footer=True)
     checks_page(m)
+    shutil.copy(os.path.join(ROOT, "checks", "verify_all.py"), os.path.join(OUT, "checks", "verify_all.py"))
+    simple_page(m, "edition/audit-2026-12-02.md", "edition/audit-2026-12-02.html",
+                "The Audit of December 2026", wide=True)
     with open(os.path.join(OUT, ".nojekyll"), "w") as f:
         f.write("")
     n = sum(len(files) for _, _, files in os.walk(OUT))

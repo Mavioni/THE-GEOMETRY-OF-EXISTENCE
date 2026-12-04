@@ -4,6 +4,8 @@
 
 *Conflict, Repair and Forgiveness*
 
+> **A note from this repository, not part of the book.** An [audit of this edition](../../edition/audit-2026-12-02.md) found that this chapter's advice to take any reaching hand quickly can be unsafe. Forgiving someone never requires giving them access to you again while they keep causing harm. If you are being hurt at home, in the United States call the National Domestic Violence Hotline at **1-800-799-7233**; anywhere else, see [findahelpline.com](https://findahelpline.com).
+
 <p align="center"><img src="../../art/plates/18-repair.png" alt="Kintsugi: the broken bowl mended with gold. The break is not hidden; it becomes the most visible line in the vessel." width="360"></p>
 
 <p align="center"><sub><i>Kintsugi: the broken bowl mended with gold. The break is not hidden; it becomes the most visible line in the vessel.</i></sub></p>

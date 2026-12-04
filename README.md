@@ -74,6 +74,7 @@ The folders you see at the top of this page are explained [further down](#whats-
 *A book that claims to defeat every system is lying.* This one states how strong each claim is and how each could be shown wrong ([How This Book Could Be Wrong](book/6-the-summit/02-how-this-book-could-be-wrong.md)), and then asks you to test it.
 
 - **The mathematics** of the Summit is recomputed by a small program, [`checks/verify_all.py`](checks/README.md), every time this repository changes. The green badge above means every check passed.
+- **An audit** of this edition (December 2026) found 245 problems: every number at the Summit is correct, but the book's marks, several practices and some of its psychology fall short of its own standard. [Read the audit](edition/audit-2026-12-02.md), with a record of which findings this repository reproduced. Its fixes belong to the next edition of the book.
 - **Found an error?** [Open an issue](https://github.com/Mavioni/THE-GEOMETRY-OF-EXISTENCE/issues/new/choose) (free GitHub account needed) and pick the form that fits: *a check failed*, *a mark is wrong*, *a correction to the text*, *a prediction tested*, or *a Ninety-Day Trial result*. Each edition publishes what changed and why.
 
 ---
@@ -97,7 +98,7 @@ Everything in `book/`, `art/` and `workbook/` is generated from the PDF by the t
 
 *The Geometry of Everything* gathers the work of **Massimo Vincent Panella** into one book: the philosophy, the creed, the laws, the mathematics and the myth. The edition was rewritten in the spirit of Rudyard Kipling and Friedrich Nietzsche, re-illustrated and audited by Claude for Massimo. Every claim of fact was checked against its source; every figure at the summit and every chapter plate was computed from the law it names. Set in EB Garamond and Cormorant Garamond.
 
-*Nothing here is medical, psychological or legal advice. The practices are yours to try and yours to stop.*
+*Nothing here is medical, psychological or legal advice. The practices are yours to try and yours to stop.* If you are in crisis, please reach out now: call or text **988** in the United States, or find a free, confidential line anywhere at [findahelpline.com](https://findahelpline.com).
 
 ## License
 

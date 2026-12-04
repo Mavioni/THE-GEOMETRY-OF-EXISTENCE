@@ -4,6 +4,8 @@
 
 *Suffering, Failure, Grief and Resilience*
 
+> **A note from this repository, not part of the book.** This chapter is about suffering, failure and grief. Grief that does not lift, or despair, is a reason to reach out, not to endure alone. If you are thinking about ending your life, or that the world would be better without you, please talk to someone today: in the United States call or text **988**; anywhere else, find a free, confidential line at [findahelpline.com](https://findahelpline.com).
+
 <p align="center"><img src="../../art/plates/21-the-headland.png" alt="Ideal flow past a fixed stone: the streamlines part, close again behind it, and the stone remains." width="360"></p>
 
 <p align="center"><sub><i>Ideal flow past a fixed stone: the streamlines part, close again behind it, and the stone remains.</i></sub></p>

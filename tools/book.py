@@ -118,3 +118,28 @@ MOVEMENTS = ["The Teaching", "The Five Scales", "The Witnesses", "The Tale", "Th
 
 # The three marks.
 MARKS = {"◆": "Commitment", "●": "Evidence", "◇": "Analogy"}
+
+# Notes the repository adds above a page, until the next edition replaces the
+# text they concern. They are marked as the repository's, never the book's.
+CRISIS = ("If you are thinking about ending your life, or that the world would be better "
+          "without you, please talk to someone today: in the United States call or text "
+          "**988**; anywhere else, find a free, confidential line at "
+          "[findahelpline.com](https://findahelpline.com).")
+NOTE_HEAD = "**A note from this repository, not part of the book.**"
+AUDIT = "edition/audit-2026-12-02.md"
+REPOSITORY_NOTES = {
+    "25-the-author.md": (
+        "An [audit of this edition](AUDIT) found that this chapter can read as treating the "
+        "wish to disappear as a normal stage of change. It is not a stage; it is a sign to get "
+        "help. " + CRISIS),
+    "21-the-headland.md": (
+        "This chapter is about suffering, failure and grief. Grief that does not lift, or "
+        "despair, is a reason to reach out, not to endure alone. " + CRISIS),
+    "18-repair.md": (
+        "An [audit of this edition](AUDIT) found that this chapter's advice to take any "
+        "reaching hand quickly can be unsafe. Forgiving someone never requires giving them "
+        "access to you again while they keep causing harm. If you are being hurt at home, in "
+        "the United States call the National Domestic Violence Hotline at **1-800-799-7233**; "
+        "anywhere else, see [findahelpline.com](https://findahelpline.com)."),
+    "04-index-of-situations.md": CRISIS,
+}

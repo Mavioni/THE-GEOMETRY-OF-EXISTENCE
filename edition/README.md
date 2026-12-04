@@ -23,6 +23,8 @@ This folder holds the book exactly as typeset. It is the **edition of record**: 
 
 **Reading it with a screen reader.** The PDF is laid out for print and is not a tagged PDF, so screen readers and reflowing readers handle it poorly. The [website](https://mavioni.github.io/THE-GEOMETRY-OF-EXISTENCE/) and the [chapter pages](../book/README.md) carry the same text, word for word, with descriptions for every picture.
 
+**The audit.** An [audit of this edition](audit-2026-12-02.md) (2 December 2026) found 245 problems, 16 of them critical, and lists the fixes for the next edition. This repository reproduced its mathematical findings in [the checks](../checks/README.md) and, until the next edition, adds a short safety note above the chapters behind its two harm-level findings.
+
 **Earlier editions.** The previous book in this repository, *The Geometry of Existence: A Manual for Life* (15 November 2026), is kept in the repository's history. *The Rivers That Became This Book* names it among the works gathered here.
 
 ---

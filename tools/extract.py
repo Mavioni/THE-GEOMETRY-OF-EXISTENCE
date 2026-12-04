@@ -1072,6 +1072,13 @@ def main():
         if u["kind"] in ("section", "front"):
             mu["kicker"] = B.PARTS[u["part"]]["name"]
         text = render(bld.blocks, u, out_path, margin_of, nav)
+        note = B.REPOSITORY_NOTES.get(u["file"])
+        if note:
+            note = note.replace("](AUDIT)", f"]({rel(out_path, os.path.join(ROOT, B.AUDIT))})")
+            box = f"> {B.NOTE_HEAD} {note}\n\n"
+            # under the title (and the chapter's subtitle), before anything else
+            m = re.search(r"^# .*\n\n(?:\*[^\n]*\*\n\n)?", text, re.M)
+            text = text[:m.end()] + box + text[m.end():]
         text += navigation(u, units)
         with open(out_path, "w", encoding="utf-8") as f:
             f.write(text)

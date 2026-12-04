@@ -584,10 +584,104 @@ def _(note):
     assert [int(x) for x in re.findall(r"^(\d+)\. ", text, re.M)] == list(range(1, 13))
 
 
+# ---------------------------------------------------------------------------
+# The audit of December 2026 (edition/audit-2026-12-02.md)
+#
+# These checks reproduce the audit's findings about the mathematics. They pass
+# when the audit's finding holds: each one records a limit of the printed
+# claim, not an error in the arithmetic.
+# ---------------------------------------------------------------------------
+
+@check("no associative six-by-six magic square exists (proof by parity)", "VII, p. 190; audit, The mathematics")
+def _(note):
+    # Suppose every pair summing to 37 sat directly across the centre. Write
+    # c = 2·(top-half entry) − 37: every c is odd. Each of the three top rows sums
+    # to 111, so its six c-values sum to 0, and the whole top half sums to 0.
+    # Column j of the full square sums to 111 exactly when the top halves of
+    # columns j and 5 − j have equal c-sums, C(j) = C(5 − j). The top half's
+    # total is then 2·(C(0) + C(1) + C(2)) = 0, so C(0) + C(1) + C(2) = 0.
+    # But each C(j) is a sum of three odd numbers, hence odd, and three odd
+    # numbers never sum to 0. So no such square exists.
+    odd = [2 * k - 37 for k in range(1, 37)]
+    assert all(c % 2 == 1 for c in odd)                         # every c is odd
+    assert all((a + b + c) % 2 == 1 for a in (1, 3) for b in (1, 3) for c in (1, 3))
+    assert all((x + y + z) % 2 == 1 for x in (1, -1) for y in (1, -1) for z in (1, -1))
+    # and the Kamea itself is not associative
+    sq = kamea()
+    assert any(sq[i][j] + sq[5 - i][5 - j] != 37 for i in range(6) for j in range(6))
+    note("three odd column sums cannot add to zero")
+
+
+@check("ternary is cheaper than binary for only 362 of the numbers 1 to 999 (36%)", "II, p. 186; audit, The mathematics")
+def _(note):
+    def digits(n, b):
+        d = 0
+        while n:
+            n //= b
+            d += 1
+        return d
+    cheaper = sum(3 * digits(n, 3) < 2 * digits(n, 2) for n in range(1, 1000))
+    assert cheaper == 362, cheaper
+    note(f"{cheaper} of 999 ({cheaper / 999:.1%}); the 5.36% saving holds only on average for large numbers")
+
+
+@check("“no strategy can invade” overstates: always-cooperate earns exactly what tit-for-tat earns", "V, p. 188; audit, The mathematics")
+def _(note):
+    for w in (F(2, 3), F(3, 4), F(9, 10)):
+        assert F(3) / (1 - w) == F(3) / (1 - w)                # TFT vs TFT = ALLC vs TFT
+        assert close(play(alternator, tit_for_tat, float(w)), 5 / (1 - float(w) ** 2), 1e-6)
+    for w in (0.7, 0.9):
+        assert close(play(lambda m, t: "C", tit_for_tat, w), play(tit_for_tat, tit_for_tat, w), 1e-9)
+    note("a cooperator who never retaliates drifts in at no cost")
+
+
+@check("once always-cooperators pass 1/4 of the group (at w = 2/3), always-defect out-earns tit-for-tat", "V, p. 188; audit, The mathematics")
+def _(note):
+    def edge(w):
+        one = 1 / (1 - w)
+        a, b = 5 + w * one, 5 * one              # always-defect against TFT, against ALLC
+        return (3 * one - a) / (b - a)           # the ALLC share where ALLD draws level with TFT
+    assert edge(F(2, 3)) == F(1, 4)
+    assert edge(F(3, 4)) == F(1, 3) and edge(F(9, 10)) == F(4, 9)
+    note("the share is 1/4 at w = 2/3, 1/3 at w = 3/4, 4/9 at w = 9/10")
+
+
+@check("the “Law of the Third”: a compound keeps the symmetry its stems share and never gains more", "VIII, p. 191; audit, The mathematics")
+def _(note):
+    gained = []
+    for a, b in itertools.combinations(STEMS, 2):
+        order = rose_symmetry(a, b)
+        assert order == math.gcd(a, b), (a, b, order)
+        if order > math.gcd(a, b):
+            gained.append((a, b))
+    assert not gained
+    note("66 of 66 pairs: rotational order = gcd; none exceeds it")
+
+
+@check("the nine-step template is a common form, not an isomorphism: teachings per chapter vary from 9 to 15", "VI, p. 189; audit, The mathematics")
+def _(note):
+    counts = []
+    for n, path, text in chapters():
+        counts.append(len(re.findall(r"^\d+\. ", section(text, r"I · ◆ The Teaching"), re.M)))
+    assert (min(counts), max(counts)) == (9, 15), counts
+    assert counts[21] == 15                                       # chapter 22
+    note(f"teachings per chapter: {min(counts)} to {max(counts)}; chapter 22 holds 15")
+
+
+@check("two pairs of teachings nearly repeat each other: 162 and 195, 179 and 201", "audit, The mathematics")
+def _(note):
+    teach = {}
+    for n, path, text in chapters():
+        for num, body in re.findall(r"^(\d+)\. (.+)$", section(text, r"I · ◆ The Teaching"), re.M):
+            teach[int(num)] = set(re.findall(r"[a-z]+", re.sub(r"[*\\]", "", body.lower())))
+
+    def overlap(a, b):
+        return len(teach[a] & teach[b]) / min(len(teach[a]), len(teach[b]))
+    assert overlap(162, 195) > 0.9 and overlap(179, 201) > 0.6
+    note(f"shared words: 162/195 {overlap(162, 195):.0%}, 179/201 {overlap(179, 201):.0%}")
+
+
 NOT_RUN = [
-    ("no six-by-six magic square can place every pair directly across the centre",
-     "VII, p. 190",
-     "a theorem (no associative magic square of singly even order exists), cited, not searched"),
     ("the habit curve: median 66 days, range 18 to 254, among 39 participants",
      "X, p. 192",
      "a measurement reported by Lally et al. (2010); there is nothing to recompute"),

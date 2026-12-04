@@ -6,6 +6,8 @@
 
 > **PEACE** · *Can I stand like the headland while this wave breaks?*
 
+> **A note from this repository, not part of the book.** This chapter is about suffering, failure and grief. Grief that does not lift, or despair, is a reason to reach out, not to endure alone. If you are thinking about ending your life, or that the world would be better without you, please talk to someone today: in the United States call or text **988**; anywhere else, find a free, confidential line at [findahelpline.com](https://findahelpline.com).
+
 ## The Practice
 
 **Daily.** Each day, name one difficulty honestly, without swelling it or denying it.

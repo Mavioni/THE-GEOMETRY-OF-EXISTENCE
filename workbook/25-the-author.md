@@ -6,6 +6,8 @@
 
 > **LOVE** · *Can I love the person I was in every chapter of my story?*
 
+> **A note from this repository, not part of the book.** An [audit of this edition](../edition/audit-2026-12-02.md) found that this chapter can read as treating the wish to disappear as a normal stage of change. It is not a stage; it is a sign to get help. If you are thinking about ending your life, or that the world would be better without you, please talk to someone today: in the United States call or text **988**; anywhere else, find a free, confidential line at [findahelpline.com](https://findahelpline.com).
+
 ## The Practice
 
 **Daily.** Each day, write three lines in your Archive: what happened, what it meant, what you will do next.

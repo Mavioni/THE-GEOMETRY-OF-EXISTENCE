@@ -16,6 +16,10 @@ import json
 import os
 import re
 import shutil
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import book as B  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -193,6 +197,10 @@ def sheet(m, u, prev_u, next_u):
     ]
     if u.get("creed"):
         out += [f"> **{u['creed']['word'].upper()}** · *{u['creed']['question']}*", ""]
+    note = B.REPOSITORY_NOTES.get(os.path.basename(u["path"]))
+    if note:
+        note = note.replace("](AUDIT)", f"]({rel(src, B.AUDIT)})")
+        out += [f"> {B.NOTE_HEAD} {note}", ""]
     out += ["## The Practice", ""]
     for label, text in u.get("practice", []):
         out += [f"**{label.title()}.** {text}", ""]

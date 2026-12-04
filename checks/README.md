@@ -28,11 +28,21 @@ The same checks run automatically on GitHub every time the repository changes; t
 | tit-for-tat holds off the steady defector when w ≥ 1/2 and the alternator when w ≥ 2/3 | V, p. 188 | simulates the repeated game and checks the thresholds exactly |
 | the logarithm turns multiplication into addition and loses nothing | VI, p. 189 | |
 | the Kamea of the Sun: rows, columns and diagonals of 111, a total of 666, and the symmetry of its 18 complementary pairs | VII, pp. 189–190 | reads the square from the Markdown book and checks every line and pair |
-| of the 66 pairs of the twelve odd stems, 58 share no factor and 8 generate a new order | VIII, p. 191 | enumerates the pairs; rotates the compound curves |
+| of the 66 pairs of the twelve odd stems, 58 share no factor and 8 share one | VIII, p. 191 | enumerates the pairs; rotates the compound curves and finds each keeps exactly the symmetry its stems share |
 | the 240 roots of E8 fall into eight rings of thirty in the Coxeter plane, one ring at 0.618 of the outermost | IX, pp. 191–192 | builds the roots and the Coxeter element, projects, and measures the rings |
 | 240 teachings in 26 chapters, nine movements each, with their marks | How to Carry This Book, pp. 9–10 | reads every chapter of the Markdown book |
 
-Two statements are reported as **not run**, never as passed: that no six-by-six magic square can set every pair across its centre (a known theorem, cited rather than searched), and the habit-formation figures (measurements reported by their authors, with nothing to recompute).
+One statement is reported as **not run**, never as passed: the habit-formation figures, which are measurements reported by their authors, with nothing to recompute. The claim that no six-by-six magic square can set every pair across its centre is proved in the program by a parity argument.
+
+## The audit of December 2026
+
+An [audit of the edition](../edition/audit-2026-12-02.md) (December 2026) found every number at the Summit correct, and five framings misleading. Its mathematical findings are checks here too, and they pass when the audit's finding holds (`python3 checks/verify_all.py -k audit`):
+
+- ternary is cheaper than binary for only 362 of the numbers 1 to 999;
+- *"no strategy can invade"* overstates: a cooperator who never retaliates drifts in at no cost, and once such cooperators pass a quarter of the group (at w = 2/3), always-defect out-earns tit-for-tat;
+- the rose compounds keep the symmetry their stems share and never gain more, so the *"Law of the Third"* is not shown;
+- the nine steps are a common form, not an isomorphism: chapters hold 9 to 15 teachings;
+- teachings 162 and 195, and 179 and 201, nearly repeat each other.
 
 ## If a check fails
 
